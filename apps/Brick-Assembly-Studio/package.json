@@ -1,0 +1,24 @@
+{
+  "name": "brick-assembly-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "python3 -m http.server 5192 --directory dist --bind 127.0.0.1",
+    "test": "node --test test/model.test.js",
+    "test:e2e": "node test/checkout.mjs"
+  },
+  "dependencies": {
+    "@2d3d/scene-kit": "file:../../packages/scene-kit",
+    "pdfjs-dist": "6.5.438",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2",
+    "rolldown": "1.0.0-rc.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

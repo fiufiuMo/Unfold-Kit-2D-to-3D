@@ -1,0 +1,46 @@
+:root {font: 16px/1.5 "Avenir Next", "Segoe UI", sans-serif; color: #233737; background: #faf9f5; --ink: #1b635c; --rule: #c6cec6;}
+* {box-sizing: border-box;}
+body {margin: 0;}
+main {max-width: 1150px; margin: auto; padding: clamp(18px,4vw,58px) clamp(14px,3vw,40px);}
+header, .toolbar, .toolbar [role=group], .parts {display: flex; align-items: center; flex-wrap: wrap; gap: 8px;}
+header {justify-content: space-between; border-top: 3px solid #29423e; padding-top: 20px;}
+h1 {font: 500 clamp(2.1rem,5vw,3.8rem)/1.05 Georgia, serif; letter-spacing: -.045em; margin: 0;}
+h2, h3 {font-size: 1.08rem; margin: 0 0 8px;}
+p {margin: 0;}
+.intro {font-size: clamp(1.1rem,2vw,1.4rem); margin: 12px 0 26px;}
+button {font: inherit; font-size: .89rem; color: inherit; cursor: pointer; background: #fffefa; border: 1px solid #a5b2aa; border-radius: 5px; padding: 8px 12px; min-height: 40px;}
+button:hover {background: #e6eee7;}
+button[aria-pressed=true] {background: var(--ink); border-color: var(--ink); color: white;}
+:focus-visible {outline: 3px solid #257a83; outline-offset: 3px;}
+.study {display: grid; grid-template-columns: minmax(255px, 32%) 1fr; border-block: 1px solid var(--rule);}
+aside, .viewer {min-width: 0; padding: clamp(14px,2vw,26px);}
+aside {background: #fffefa;}
+.viewer {background: #edf1eb; border-left: 1px solid var(--rule);}
+#drawing svg {width: 100%; display: block; margin-bottom: 12px;}
+#drawing text {font: 14px "Segoe UI", sans-serif; fill: #233737; stroke: none;}
+#drawing [data-part] {cursor: pointer;}
+#drawing .selected {stroke: #a34a12; stroke-width: 3;}
+#drawing .selected text {font-weight: 700;}
+.parts {margin: 14px 0 20px;}
+.detail {padding-block: 16px; border-top: 1px solid var(--rule);}
+.detail p, footer, .hint {color: #445955;}
+.toolbar {justify-content: space-between;}
+#model-label {position: absolute; pointer-events: none; max-width: 100%; background: #fffefa; color: #233737; border: 1px solid #a5b2aa; border-radius: 4px; padding: 2px 6px; font-size: .8rem;}
+#stage {position: relative; overflow: hidden; height: clamp(290px,39vw,410px); cursor: grab; touch-action: none;}
+#stage:active {cursor: grabbing;}
+#stage canvas {display: block; width: 100%; height: 100%;}
+.hint {text-align: center; font-size: .8rem; margin: 0 0 18px;}
+.control {display: grid; grid-template-columns: 7.8em minmax(0,1fr) 3em; align-items: center; gap: 10px; margin-top: 8px; font-size: .88rem;}
+input[type=range] {width: 100%; accent-color: var(--ink); height: 27px; margin: 0;}
+output {text-align: right; font-variant-numeric: tabular-nums;}
+#readout, #failure {margin-top: 12px; font-size: .92rem;}
+#failure {padding: 12px; border: 1px solid #af815d; background: #fffefa;}
+.no-graphics :is(#stage, .hint, .toolbar, [for=dimension]) {display: none;}
+footer {display: flex; gap: 16px; margin-top: 16px; font-size: .87rem;}
+footer strong {flex: none;}
+@media (max-width: 750px) {
+  .study {grid-template-columns: 1fr;}
+  #drawing {max-width: 320px;}
+  .viewer {border-left: 0; border-top: 1px solid var(--rule);}
+  footer {display: grid; gap: 4px;}
+}

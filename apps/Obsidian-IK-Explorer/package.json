@@ -1,0 +1,21 @@
+{
+  "name": "obsidian-ik-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node --test test/host.e2e.js && node test/browser.mjs",
+    "dev": "python3 -m http.server 5186 --directory dist --bind 127.0.0.1",
+    "install:bridge": "node bridge/install.mjs"
+  },
+  "dependencies": {
+    "@2d3d/scene-kit": "file:../../packages/scene-kit",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "rolldown": "1.0.0-rc.1",
+    "playwright-core": "1.58.2"
+  }
+}

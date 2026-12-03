@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.agent-jobs/
+bridge/launch-host.sh
+test/artifacts/
+
+# Runtime files staged by build.mjs for unpacked development installs.
+extension/session.js
+extension/kinematics.js
+extension/explorer.html
+extension/explorer.css
+extension/explorer.js

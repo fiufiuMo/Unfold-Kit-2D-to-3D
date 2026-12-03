@@ -1,0 +1,6 @@
+{
+  "title": "Two-link drafting arm",
+  "size": [640, 400],
+  "joints": [[100,238], [304,105], [519,232]],
+  "credit": "Original Skeleton Crew plan."
+}

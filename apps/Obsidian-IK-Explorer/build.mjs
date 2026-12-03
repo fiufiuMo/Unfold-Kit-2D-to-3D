@@ -1,0 +1,15 @@
+import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
+import {bundleScript} from '@2d3d/scene-kit/template';
+const code = await bundleScript('src/app.js');
+const [template,css]=await Promise.all(['src/sheet.html','src/style.css'].map(path=>readFile(path,'utf8')));
+const html=template.replace('/* STYLES */',()=>css).replace('/* BUNDLE */',()=>code);
+await mkdir('dist/extension',{recursive:true});
+await writeFile('dist/index.html',html);
+await writeFile('dist/figure.html',html.replace('<body>','<body data-mode="2r">'));
+await cp('src/session.js','extension/session.js');
+await cp('src/kinematics.js','extension/kinematics.js');
+await writeFile('extension/explorer.html',template.replace('<style>/* STYLES */</style>','<link rel="stylesheet" href="explorer.css">').replace('<script>/* BUNDLE */</script>','<script src="explorer.js"></script>'));
+await writeFile('extension/explorer.css',css);
+await writeFile('extension/explorer.js',code);
+await cp('extension','dist/extension',{recursive:true});
+console.log('Built standalone explorer and runnable extensions in extension/ and dist/extension/.');

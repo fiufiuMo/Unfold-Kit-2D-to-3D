@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interactive model study</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <main>
+    <header><h1 id="title">Model study</h1><button id="reset">Reset study</button></header>
+    <p class="intro" id="question"></p>
+    <div class="study">
+      <aside aria-label="Source drawing">
+        <h2>Source drawing</h2>
+        <div id="drawing"><!-- DRAWING --></div>
+        <div id="parts" class="parts" role="group" aria-label="Select a part"></div>
+        <div class="detail" aria-live="polite"><h3 id="part-name"></h3><p id="part-description"></p></div>
+      </aside>
+      <section class="viewer" aria-label="Model study">
+        <div class="toolbar"><div role="group" aria-label="Camera view"><button id="flat" aria-pressed="false">2D plan</button><button id="space" aria-pressed="true">3D view</button><button id="home">Home view</button></div><div role="group" aria-label="Zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
+        <div id="stage" tabindex="0" role="region" aria-label="Model. Drag or use arrow keys to rotate. Shift and arrow keys pan. Plus and minus zoom. Home restores the camera."><span id="model-label" aria-hidden="true" hidden></span></div>
+        <p id="failure" role="status" hidden></p>
+        <p class="hint">Drag to orbit. Shift-drag to pan. Pinch or scroll to zoom. Home recenters.</p>
+        <label class="control" for="dimension"><span>Plan to 3D</span><input id="dimension" type="range" min="0" max="100" value="100"><output id="dimension-value" for="dimension">3D</output></label>
+        <label class="control" for="explode"><span id="action"></span><input id="explode" type="range" min="0" max="100" value="0"><output id="explode-value" for="explode">0%</output></label>
+        <p id="readout" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer><strong>Model assumptions</strong><span id="assumptions"></span></footer>
+  </main>
+  <script>/* BUNDLE */</script>
+</body>
+</html>

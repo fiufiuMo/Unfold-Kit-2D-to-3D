@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "IK Explorer · image to experience",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Select a source image, explore a linked 2D/3D study, or hand its context to your local coding agent.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "sidePanel",
+    "storage",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Select an image to explore in 3D"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html*"
+      ],
+      "js": [
+        "capture.js"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-src 'self' http://127.0.0.1:*;"
+  }
+}

@@ -1,0 +1,14 @@
+import {mkdir,writeFile,chmod} from 'node:fs/promises';
+import {homedir,platform} from 'node:os';
+import {join,dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const id=process.argv[2];
+if(!/^[a-p]{32}$/.test(id||''))throw Error('Pass the extension ID shown in chrome://extensions: npm run install:bridge -w obsidian-ik-explorer -- EXTENSION_ID');
+if(!['darwin','linux'].includes(platform()))throw Error('This local bridge installer currently supports macOS and Linux.');
+const bridge=dirname(fileURLToPath(import.meta.url)),name='com.kiro.ik_explorer';
+const dir=platform()==='darwin'?join(homedir(),'Library/Application Support/Google/Chrome/NativeMessagingHosts'):join(homedir(),'.config/google-chrome/NativeMessagingHosts');
+const launcher=resolve(bridge,'launch-host.sh'),quote=value=>"'"+value.replaceAll("'","'\\''")+"'";
+await writeFile(launcher,'#!/bin/sh\nexec '+quote(process.execPath)+' '+quote(join(bridge,'host.mjs'))+' "$@"\n');await chmod(launcher,0o700);
+await mkdir(dir,{recursive:true});
+await writeFile(join(dir,name+'.json'),JSON.stringify({name,description:'IK Explorer local coding-agent bridge',path:launcher,type:'stdio',allowed_origins:[`chrome-extension://${id}/`]},null,2));
+console.log('Registered '+name+' for extension '+id+'. Reconnect from the sidebar. No agent credentials were changed.');

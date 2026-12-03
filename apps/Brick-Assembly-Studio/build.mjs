@@ -1,0 +1,15 @@
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {bundleScript} from '@2d3d/scene-kit/template';
+import {createHash} from 'node:crypto';
+import {MANUAL_SHA256} from './src/manual-map.js';
+const code = await bundleScript('src/app.js', {format: 'es'});
+const [template,css,credits,license2,license4] = await Promise.all(['src/sheet.html','src/style.css','LDRAW-CREDITS.txt','src/cad/CAlicense.txt','src/cad/CAlicense4.txt'].map(p=>readFile(p,'utf8')));
+const attribution=[credits,license2,license4].join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const worker=await readFile(new URL(import.meta.resolve('pdfjs-dist/build/pdf.worker.min.mjs')));
+const pdfLicense=await readFile(new URL('LICENSE',import.meta.resolve('pdfjs-dist/package.json')),'utf8');
+const manual=await readFile('reference/6123835.pdf').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+if(manual&&createHash('sha256').update(manual).digest('hex')!==MANUAL_SHA256)throw new Error('The local reference PDF does not match the authored manual. Use the original 6123835.pdf revision.');
+const html=template.replace('/* STYLES */',()=>css).replace('/* CAD CREDITS */',()=>attribution).replace('/* PDF LICENSE */',()=>pdfLicense.replaceAll('&','&amp;').replaceAll('<','&lt;')).replace('/* PDF WORKER */',()=>worker.toString('base64')).replace('/* MANUAL PDF */',()=>manual?.toString('base64')||'').replace('/* BUNDLE */',()=>code);
+await mkdir('dist',{recursive:true});
+await writeFile('dist/index.html',html);
+console.log(`Built dist/index.html (offline PDF reader and 3D help; ${manual?'local reference manual included':'manual unavailable; original PDF link provided'})`);

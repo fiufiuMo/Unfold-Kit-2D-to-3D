@@ -1,0 +1,10 @@
+{
+  "title": "Registration plates",
+  "size": [640, 400],
+  "credit": "Original Skeleton Crew plan.",
+  "parts": [
+    {"id":"backing", "rect":[62,82,461,232], "depth":14, "note":"The widest plate supports the spacer."},
+    {"id":"spacer", "rect":[134,125,322,152], "depth":10, "note":"The spacer sits between the cap and backing."},
+    {"id":"cap", "rect":[202,168,182,77], "depth":8, "note":"The small cap seats last."}
+  ]
+}

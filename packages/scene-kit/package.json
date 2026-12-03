@@ -1,0 +1,10 @@
+{
+  "name": "@2d3d/scene-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {".": "./src/index.js", "./template/scene": "./template/scene.js", "./template": "./template/build.mjs", "./transition": "./src/transition.js"},
+  "scripts": {"test": "node --test test/*.test.js"},
+  "peerDependencies": {"three": "0.187.0", "rolldown": "1.0.0-rc.1"},
+  "peerDependenciesMeta": {"rolldown": {"optional": true}}
+}

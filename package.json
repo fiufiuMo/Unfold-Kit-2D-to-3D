@@ -1,0 +1,18 @@
+{
+  "name": "skeleton-crew-2d3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13.0"},
+  "workspaces": ["packages/*", "templates/*", "apps/*"],
+  "scripts": {
+    "build:template": "npm run build -w brick-assembly-studio -w obsidian-ik-explorer",
+    "picture": "node picture/build.mjs",
+    "build": "npm run build --workspaces --if-present && node picture/build.mjs picture/examples/plates.png && node picture/build.mjs picture/examples/arm.png",
+    "test": "npm test --workspaces --if-present && node --test picture/test/*.test.js",
+    "test:e2e": "node picture/test/browser.mjs && npm run test:e2e --workspaces --if-present",
+    "dev": "npm run build -w @2d3d/starter && npm run dev -w @2d3d/starter",
+    "dev:bricks": "npm run build -w brick-assembly-studio && npm run dev -w brick-assembly-studio",
+    "dev:ik": "npm run build -w obsidian-ik-explorer && npm run dev -w obsidian-ik-explorer"
+  }
+}

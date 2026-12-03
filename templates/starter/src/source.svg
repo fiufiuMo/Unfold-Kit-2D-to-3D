@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 218" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Enclosure plan viewed through its clear cover</title>
+  <desc id="map-desc">A circuit board fits inside the rectangular case. The clear cover spans the walls. The plan hides the board supports.</desc>
+  <g stroke-linejoin="round" stroke-width="1.8">
+    <g data-part="cover" fill="#d7e7ed" stroke="#698392">
+      <path d="M18 47h226l6 6v140l-6 6H18l-6-6V53z"/>
+      <g fill="#f8fcfa"><circle cx="20" cy="55" r="3"/><circle cx="242" cy="55" r="3"/><circle cx="20" cy="191" r="3"/><circle cx="242" cy="191" r="3"/></g>
+      <path d="M248 55l13-18h28" fill="none"/><text x="290" y="32" text-anchor="end">Cover</text>
+    </g>
+    <g data-part="base" fill="#7e94a2" stroke="#4f6575">
+      <rect x="25" y="58" width="212" height="129" rx="3"/>
+      <path d="M233 175l25 20h31" fill="none"/><text x="290" y="211" text-anchor="end">Case</text>
+    </g>
+    <g data-part="board" fill="#408877" stroke="#285e57">
+      <rect x="36" y="69" width="190" height="107" rx="2"/>
+      <rect x="83" y="107" width="43" height="34" fill="#304647"/>
+      <rect x="184" y="115" width="12" height="12" fill="#f4c568"/>
+      <path d="M65 161h101" stroke="#d8ad5b" stroke-width="8" stroke-dasharray="7 6"/>
+      <path d="M202 89l35-17h53" fill="none"/><text x="290" y="67" text-anchor="end">Board</text>
+    </g>
+  </g>
+</svg>
