@@ -1,6 +1,6 @@
 # Enclosure starter for a custom interaction
 
-This sample answers “What holds the circuit board above the case floor?” by letting the reader lift the board. Copy it when you want to author a new interaction. For selected-piece replay or comparing elbow poses, start with the [assembly and arm recipes](../../tools/picture/examples/README.md). All three use the same viewer mechanics. [Scene Kit](../../skeleton/README.md)
+This sample answers “What holds the circuit board above the case floor?” by letting the reader lift the board. Copy it when you want to author a new interaction. For selected-piece replay or comparing elbow poses, start with the [assembly and arm recipes](../../tools/picture/examples/README.md). All three use the same viewer mechanics. [Unfold Kit](../../skeleton/README.md)
 
 | File | Role |
 | --- | --- |
@@ -15,7 +15,7 @@ From the repository root run `npm ci` and `npm run build -w @2d3d/starter`. Open
 
 ## Create your own study
 
-For a rectangular assembly plan or planar arm, use [the one-file picture recipe](../../AGENTS.md). For a custom interaction, copy this directory into the workspace:
+For a rectangular assembly plan or planar arm, use [the one-file picture recipe](../../tools/picture/examples/README.md#build-from-your-own-picture). For a custom interaction, copy this directory into the workspace:
 
 ```sh
 cp -R skeleton/starter apps/my-study
@@ -29,7 +29,7 @@ Supply motion bounds for every supported pose. For the enclosure, the two endpoi
 
 ## Custom study interface
 
-The starter build calls `buildPage({drawing, studyModule, outputPath})` from `@2d3d/scene-kit/template`. Pass trusted, locally authored drawing markup, an absolute path to a study module, and the HTML output path. Put `data-part="…"` on each selectable source region. Use the same ID in the part list and on the corresponding mesh or ancestor in `userData.part`.
+The starter build calls `buildPage({drawing, studyModule, outputPath})` from `@2d3d/unfold-kit/template`. Pass trusted, locally authored drawing markup, an absolute path to a study module, and the HTML output path. Put `data-part="…"` on each selectable source region. Use the same ID in the part list and on the corresponding mesh or ancestor in `userData.part`.
 
 | Export from the study module | What the viewer reads |
 | --- | --- |

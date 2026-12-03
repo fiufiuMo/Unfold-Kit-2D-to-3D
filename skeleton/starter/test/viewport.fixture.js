@@ -1,4 +1,4 @@
-import {createViewport} from '@2d3d/scene-kit';
+import {createViewport} from '@2d3d/unfold-kit';
 
 const element = document.createElement('div');
 element.style.cssText = 'width:320px;height:200px';

@@ -1,5 +1,5 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {bundleScript} from '@2d3d/scene-kit/template';
+import {bundleScript} from '@2d3d/unfold-kit/template';
 import {createHash} from 'node:crypto';
 import {MANUAL_SHA256} from './src/manual-map.js';
 const code = await bundleScript('src/app.js', {format: 'es'});

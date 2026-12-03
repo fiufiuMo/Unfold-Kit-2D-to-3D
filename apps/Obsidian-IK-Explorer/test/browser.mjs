@@ -108,8 +108,8 @@ const url=pathToFileURL(resolve('dist/index.html')).href;
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(url);await page.locator('canvas').waitFor();assert.equal(await page.locator('#solution-count').innerText(),'4');
- await page.goto(url+'?mode=2r');await page.locator('canvas').waitFor();assert.equal(await page.locator('#solution-count').innerText(),'2');
+ await page.goto(url+'?mode=3r');await page.locator('canvas').waitFor();assert.equal(await page.locator('#solution-count').innerText(),'4');
+ await page.goto(url);await page.locator('canvas').waitFor();assert.equal(await page.locator('#solution-count').innerText(),'2');
  assert.equal(await page.locator('#failure').isVisible(),false);
  const planeToggle=page.getByRole('button',{name:'Plane guides',exact:true});
  const planeGuide=page.locator('#overlay path[stroke="#4684a5"][stroke-dasharray="5 5"]').first();
@@ -298,9 +298,9 @@ try{
   captured=await worker.evaluate(async()=>Object.values(await chrome.storage.session.get(null)).find(v=>v.source)?.source);
   if(captured)break;await page.waitForTimeout(100);
  }
- assert.ok(captured?.imageData?.startsWith('data:image/png;base64,'),JSON.stringify(await worker.evaluate(()=>chrome.storage.session.get(null))));
+ assert.equal(captured?.imageUrl,imageUrl);
  assert.equal(await worker.evaluate(()=>globalThis.panelOpened),true,await worker.evaluate(()=>globalThis.panelOpenError));
- assert.equal(captured.pageUrl,sourceUrl);assert.equal(captured.heading,'General discussion');assert.match(captured.caption,/Figure 1/);
+ assert.equal(captured.pageUrl,sourceUrl);assert.match(captured.caption,/Figure 1/);
  const cdp=await context.newCDPSession(page);
  const target=(await cdp.send('Target.getTargets')).targetInfos.find(t=>t.url==='chrome-extension://'+id+'/panel.html');
  assert.ok(target,'Chrome created a real side-panel target');
@@ -392,5 +392,14 @@ try{
  await panel.screenshot({path:'test/artifacts/expanded-start-2d.png'});
  await panel.getByRole('button',{name:'Collapse',exact:true}).click();
  assert.deepEqual(errors,[]);
- console.log('PASS: actual unpacked extension, image click, pixels + source + caption, prepared sidebar, expand/collapse and popout state.');
+ // The internal Figure 2 experiment is outside the reader demo.
+ await page.bringToFront();
+ await page.locator('img').evaluate(img => {img.src = new URL('ik_2Rb.png', img.src).href;});
+ await page.locator('img').click();
+ await panel.locator('#notice').filter({hasText:'No prepared study'}).waitFor();
+ assert.equal(await panel.locator('#experience').isVisible(),false);
+ assert.equal(await panel.locator('#viewer').getAttribute('src'),null);
+ assert.equal(await panel.locator('textarea, #generate, #agent').count(),0);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: reader-only extension, linked and unsupported figures, expand/collapse and pop-out state.');
 }finally{await context.close();await rm(profile,{recursive:true,force:true});}

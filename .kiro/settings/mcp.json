@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated"
+      ],
+      "timeout": 60000
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "search-service": {
+      "url": "https://mcp.exa.ai/mcp"
+    }
+  }
+}

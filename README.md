@@ -1,50 +1,49 @@
-# Skeleton Crew · From drawing to model
+# Unfold Kit
 
-**The competition template is in `skeleton/`.** It provides reusable code for building interactive 3D explanations from 2D diagrams, with the aim of shortening authoring time, reducing repeated code and context, and giving readers consistent controls.
+Build interactive 3D explanations for the parts of a textbook figure or assembly diagram that a reader has to imagine. Unfold Kit supplies the viewer, camera controls, selection and transitions between drawing and spatial views. Each app supplies the geometry, the rules for how it moves, and the question the reader can explore.
 
-| Directory | Purpose |
+## Two apps built with the kit
+
+| App | Try one interaction |
 | --- | --- |
-| [`skeleton/`](skeleton/README.md) | Scene Kit and the editable starter for new explanations. |
-| [`apps/`](#run-the-two-applications) | Brick Assembly Studio connects a printed step to a piece placement. Obsidian IK Explorer connects a textbook figure to the poses that reach a target. |
-| [`tools/picture/`](tools/picture/examples/README.md) | Optional command-line tool for turning an annotated assembly plan or two-link arm diagram into a standalone page. |
+| [Obsidian IK Explorer](apps/Obsidian-IK-Explorer/) | In the textbook’s Figure 1, move the target and compare the two arm poses that reach it. Open the study beside the figure in Chrome, then carry the same pose into a full window. |
+| [Brick Assembly Studio](apps/Brick-Assembly-Studio/) | Select a brick in **Explore model** and choose **Show placement**. Rotate the assembly while the surrounding pieces stay seated to see where that brick fits. |
 
-## Run the two applications
+### Run the demos
 
-Build once from the repository root with Node.js 22.13+ and npm.
+Use Node.js 22.13 or newer. At the repository root, run `npm ci` once. Start either app in its own terminal.
 
-```sh
-npm ci
-npm run build:template
-```
+| Command | Local viewer |
+| --- | --- |
+| `npm run dev:ik` | [IK Explorer](http://127.0.0.1:5186/) |
+| `npm run dev:bricks` | [Brick Assembly Studio](http://127.0.0.1:5192/) |
 
-| Application | Run locally with Python 3 installed | Try this |
-| --- | --- | --- |
-| [Brick Assembly Studio](apps/Brick-Assembly-Studio/) | `npm run dev:bricks` → `http://127.0.0.1:5192/` | Choose **Explore model**, select a brick, then choose **Show placement**. Watch where that piece fits. Replay stops when it seats. |
-| [Obsidian IK Explorer](apps/Obsidian-IK-Explorer/) | `npm run dev:ik` → `http://127.0.0.1:5186/figure.html` | At the default target, choose **Solution A (b)**, then **Solution B (c)**. The elbow changes sides while the tip reaches the same point. |
+To read with the IK extension, run `npm run build -w obsidian-ik-explorer`. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select `apps/Obsidian-IK-Explorer/extension/`. Click Figure 1 in the inverse kinematics chapter. **Expand** gives the study more space in the side panel. **New window** carries your current target, pose and camera into a separate viewer. [Textbook chapter](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK)
 
-You can also open the built pages directly in a browser. Brick builds `apps/Brick-Assembly-Studio/dist/index.html`. The two-link IK study builds `apps/Obsidian-IK-Explorer/dist/figure.html`.
+Brick’s model works with the included parts. To follow the original printed steps, the builder can also embed a locally supplied booklet. [Asset credits](NOTICE.md)
 
-Brick's physical booklet belongs to LEGO. A clean build provides the publisher link and the complete explorable CAD model. To enable the embedded page-by-page reader and its tests, put the original `6123835.pdf` in the app's `reference/` directory and rebuild. The build checks the authored revision. [Brick source and instructions](apps/Brick-Assembly-Studio/README.md)
+## Build your own exploration with Kiro
 
-## Adapt the template
+1. **Choose a question and a source figure.** Choose a drawing you have permission to use. Identify what someone should be able to discover by changing the model or the camera.
+2. **Create a study in the workspace.** Open the repository in Kiro. From the root, copy the editable starter into a fresh app folder and give it its own package name.
 
-Start with the reference application whose interaction matches the diagram. Change its source mapping, geometry and teaching behavior. Both applications reuse the scene, camera, pointer, rendering and bundling code. The template guide maps each responsibility to its implementation in both projects. [Reference implementations](skeleton/template/README.md#where-to-adapt-each-explanation) · [Shared viewer API](skeleton/README.md)
+   ```sh
+   cp -R skeleton/starter apps/hinged-box
+   npm pkg set name=hinged-box --prefix apps/hinged-box
+   npm install
+   ```
 
-The optional authoring tool in `tools/picture/` builds a page from an annotated assembly plan or two-link diagram. Its recorded token counts measure the recipe files and reading context. End-to-end authoring time and token savings for the full applications have not been benchmarked. [Picture authoring](AGENTS.md) · [Measurement details](tools/picture/examples/README.md#authoring-context-measured)
+3. **Create a Kiro spec for that app.** Add the drawing to the new app folder. In Kiro’s **Specs** panel, choose **New Spec** and describe the source, the interaction, and one way to check that the model explains the figure correctly. For example, with a side drawing of a hinged box, you might write:
 
-## Checks and credits
+   > In apps/hinged-box, use my drawing to explain how the lid clears the back wall. Let the reader swing the lid and rotate the box midway. Keep the hinge fixed to the back edge and preserve the lid angle when the view changes. Use the measurements labeled in the drawing and identify any depth you had to assume.
 
-```sh
-npm test -w @2d3d/scene-kit -w brick-assembly-studio -w obsidian-ik-explorer
-npm run test:e2e -w brick-assembly-studio -w obsidian-ik-explorer
-```
+4. **Implement and refine the study in the same folder.** Ask Kiro to adapt the starter’s source drawing, geometry, movement, and tests to the spec. Build it and run it locally:
 
-Build first. Browser checks use installed Chrome. IK's unpacked-extension checks also use Chrome for Testing. Set `IK_EXTENSION_CHROME` to its executable if it is outside the discovered macOS Playwright cache. The native-host fixture starts a loopback preview. Ordinary standalone pages require neither an extension nor an agent login. [IK development notes](apps/Obsidian-IK-Explorer/README.md)
+   ```sh
+   npm run build -w hinged-box
+   npm run dev -w hinged-box
+   ```
 
-## How we used Kiro and Codex
+   Open [the study viewer](http://127.0.0.1:5194/). Compare the drawing and model at the critical point in the motion. If the pivot is misplaced, correct it in the same study and rebuild. Once the interaction matches the source, run `npm test -w hinged-box` and `npm run test:e2e -w hinged-box` against your updated checks. The build produces `apps/hinged-box/dist/index.html`.
 
-We worked in Kiro IDE throughout development. We used Kiro for planning and debugging, and to generate the interactive Figure 2 study in Obsidian IK Explorer. In that study, the reader chooses an elbow bend and turns the shoulder to see how either pose brings the tip to the same target. [Obsidian IK Explorer](apps/Obsidian-IK-Explorer/README.md)
-
-We used Codex to recover the viewport, camera transitions and starter from the draft repository, prepare the current steering instructions and spec, and run the picture-authoring trial. The draft also credits Codex for its original steering instructions. [Draft repository](https://github.com/Yulufu/Kiro_compitition/tree/61ba5d2ecb756d95da8c19d6cc05d252f78636a4/packages/scene-kit) · [Steering](.kiro/steering/scene-kit.md) · [Spec](.kiro/specs/scene-kit/design.md) · [Authoring trial](tools/picture/examples/README.md#authoring-context-measured)
-
-For code, drawing and model licenses, see the [asset credits](NOTICE.md).
+The starter guide maps each editable file to its role. The shared kit and demo implementation guide explain which mechanics you can reuse. [Starter guide](skeleton/starter/README.md) · [Kit interface](skeleton/README.md) · [Demo implementation guide](skeleton/template/README.md)

@@ -1,6 +1,6 @@
-# Competition template · Scene Kit
+# Competition template · Unfold Kit
 
-This directory is the competition submission. The package `@2d3d/scene-kit` provides the reusable code. The editable project in `starter/` uses the package to turn a drawing into an interactive explanation.
+This directory is the competition submission. The package `@2d3d/unfold-kit` provides the reusable code. The editable project in `starter/` uses the package to turn a drawing into an interactive explanation.
 
 - **Start a new explanation** with the [editable starter](starter/README.md).
 - **Run the starter** from the repository root with `npm ci`, then `npm run dev`.
@@ -11,7 +11,7 @@ This directory is the competition submission. The package `@2d3d/scene-kit` prov
 The [interactive diagram template](template/README.md) runs the Brick and IK scenes using the runtime functions below. They share the host’s Three.js `0.187.0` instance. The Node build entry uses Rolldown.
 
 ```js
-import {createViewport, createViewTransition, frameCamera} from '@2d3d/scene-kit';
+import {createViewport, createViewTransition, frameCamera} from '@2d3d/unfold-kit';
 
 const view = {az: .5, el: .4, zoom: 1, target: [0, 0, 0], dimension: 1};
 const motion = createViewTransition(view, {
@@ -36,7 +36,7 @@ The host creates `stage`, `camera` (a Three.js `OrthographicCamera`), `scene`, `
 | --- | --- |
 | `createViewport({element, onError, onResize?, rendererOptions?})` | Creates and appends a renderer canvas. Returns `{renderer, size, start(frame), dispose()}`. `frame(now, dt)` receives milliseconds and clamped elapsed seconds respectively. `onResize({width,height})` runs immediately and on resize. |
 | `createViewTransition(view, {duration?, reducedMotion?})` | Returns `{move(partialView, now?), update(now), cancel(), active}`. Default duration 700 ms. `update()` mutates only view fields and returns whether it applied a frame. Reversal snapshots the currently rendered pose. |
-| `interpolateView(from, to, progress)` | Pure smooth interpolation, clamped to 0–1, with shortest-path azimuth rotation. Does not mutate its inputs. Also available from `@2d3d/scene-kit/transition` without loading Three.js. |
+| `interpolateView(from, to, progress)` | Pure smooth interpolation, clamped to 0–1, with shortest-path azimuth rotation. Does not mutate its inputs. Also available from `@2d3d/unfold-kit/transition` without loading Three.js. |
 | `frameCamera(camera, view, {width,height,span,distance?})` | Y-up orthographic framing. `span` is vertical world extent before zoom; distance defaults to 20. Updates both projection and world matrices before picking/overlays. |
 | `panCamera(camera, target, dx, dy, {width,height})` | Returns a new world-space target for an orthographic camera, moving the scene by the given CSS-pixel drag. Frame the camera first; cancel transitions before applying the returned target. The shared input handler supplies drag distances. |
 | `bindCameraControls(element, handlers)` | Wires pointer capture, orbit, modified drag pan, two-finger pan/pinch, wheel zoom, arrow keys and Home. Returns a function that releases capture and listeners. |

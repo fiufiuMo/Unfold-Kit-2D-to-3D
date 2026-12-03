@@ -3,14 +3,13 @@
   "name": "IK Explorer · image to experience",
   "version": "0.1.0",
   "minimum_chrome_version": "116",
-  "description": "Select a source image, explore a linked 2D/3D study, or hand its context to your local coding agent.",
+  "description": "Explore the two arm poses in Figure 1 alongside the inverse kinematics textbook.",
   "permissions": [
     "activeTab",
     "scripting",
     "contextMenus",
     "sidePanel",
-    "storage",
-    "nativeMessaging"
+    "storage"
   ],
   "action": {
     "default_title": "Select an image to explore in 3D"
@@ -33,6 +32,6 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; frame-src 'self' http://127.0.0.1:*;"
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-src 'self';"
   }
 }

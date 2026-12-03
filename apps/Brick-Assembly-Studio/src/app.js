@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {createExplanationScene} from '@2d3d/scene-kit/template/scene';
-import {bindCameraControls,createViewTransition,frameCamera,panCamera,projectPoint,rayFromPointer,pickPart} from '@2d3d/scene-kit';
+import {createExplanationScene} from '@2d3d/unfold-kit/template/scene';
+import {bindCameraControls,createViewTransition,frameCamera,panCamera,projectPoint,rayFromPointer,pickPart} from '@2d3d/unfold-kit';
 import {buildModel} from './model.js';
 import {sections,stages,sequence,sampleBuild,SOURCE,clamp,handConnections} from './lesson.js';
 import {icon} from './icons.js';

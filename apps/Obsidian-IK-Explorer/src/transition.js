@@ -1,4 +1,4 @@
-import {interpolateView} from '@2d3d/scene-kit/transition';
+import {interpolateView} from '@2d3d/unfold-kit/transition';
 export const smooth = t => t*t*(3-2*t);
 export function transition(from,to,progress) {
   const view = v=>({az:v.theta,el:v.phi,dimension:v.solid,zoom:1,target:[0,0,0]});

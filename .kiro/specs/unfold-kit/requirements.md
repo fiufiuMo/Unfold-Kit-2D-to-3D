@@ -1,7 +1,5 @@
 # Shared 2D-to-3D foundation
 
-Prepared with Codex, November 30, 2026. Implementation spec; not a claim of Kiro execution.
-
 1. A developer can copy one small starter, replace its parts/model/task, and produce a standalone page without an AI key.
 2. Two distinct applications import the same substantive rendering-interaction package. They retain their own domain logic and visual treatment.
 3. When a user changes views or reverses a transition midway, selected part and task progress remain unchanged. Camera angles use the shortest rotation.

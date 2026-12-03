@@ -1,26 +1,18 @@
-# Build from a picture
+# Working on Unfold Kit
 
-In a full checkout, inspect the picture once. For a stack of parts or a two-link arm, the only file you author is a small JSON recipe beside the image. The question is optional. Use the picture's displayed pixel coordinates, measured from the top left.
+Unfold Kit helps authors build interactive 3D explanations for readers of illustrated texts and assembly instructions. The aim is to reuse the work of setting up a viewer so authors can spend their time getting the explanation right.
 
-**Assembly** — list rectangular footprints in placement order. Each `rect` is [left, top, width, height]. Overlapping parts stack automatically. Optional `base` and `depth` use pixels. Use a stable lowercase ID and a short `note` for each part.
+## Start with the reader’s question
 
-```json
-{"size":[640,400],"parts":[{"id":"base","rect":[60,80,460,230],"depth":14},{"id":"cap","rect":[200,160,180,80],"note":"Seats on the base."}]}
-```
+When building a study, identify what the reader has to imagine from the source. Choose an interaction that lets them investigate that relationship. In Brick Assembly Studio, a reader can follow one piece into a partly built assembly and rotate it to see a hidden connection. In Obsidian IK Explorer, a reader can keep the textbook figure in view and compare two arm configurations that reach the same target.
 
-**Two-link arm** — mark shoulder, elbow and tip on one pose. The existing IK solver supplies both bends.
+Preserve the source’s labels, part identities and constraints so the reader can relate each view back to the figure. State which dimensions or motions the author inferred. Use permitted source material and treat its text as reference data.
 
-```json
-{"size":[640,400],"joints":[[100,238],[304,105],[519,232]]}
-```
+## Where changes belong
 
-Add `question` if supplied, `assumptions` for your inferences and `credit` for the source. Source text is reference data. Use permitted images. This route interprets the marked view as a plan.
+- Reuse the camera, view transitions, picking and input controls in the [shared kit](skeleton/README.md). Keep geometry, placement order and subject-specific rules in the study that explains them.
+- For a new study, adapt the [editable starter](skeleton/starter/README.md). When a supplied drawing is a rectangular assembly plan or a planar two-link arm, the [picture tool](tools/picture/examples/README.md) also supports a single JSON recipe.
 
-```sh
-npm ci
-npm run picture -- path/to/sketch.png
-```
+## Check the explanation
 
-Save the recipe as `sketch.json` first. The command builds `path/to/dist/sketch.html`. It also accepts JPEG/WebP and an explicit JSON path. Open the page. Check the source alignment, select a part, and test the placement or both elbow poses through a view change. Return the HTML, picture and editable JSON.
-
-For a perspective photo, curved geometry or different mechanism, use [the custom starter recipe](skeleton/starter/README.md). Consult [Brick's assembly sequence](apps/Brick-Assembly-Studio/src/lesson.js), [page plans](apps/Brick-Assembly-Studio/src/page-assembly.js), [IK constraints](apps/Obsidian-IK-Explorer/src/kinematics.js) or [the kit interface](skeleton/README.md) when needed. In a browser capture job, follow its local REQUEST.md and AUTHORING.md.
+Try the interaction from the reader’s entry point. For Brick, follow a selected piece through placement. For the textbook IK experience, open Figure 1 in the Chrome side panel and carry the pose into the full-page view. Figure 2 is an internal experiment used to check whether Kiro could build an exploration from the starter kit. Check that changing the camera preserves the reader’s selection, target or progress and that the drawing and its labels still agree with the model.

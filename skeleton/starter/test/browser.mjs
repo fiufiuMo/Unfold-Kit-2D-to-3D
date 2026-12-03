@@ -89,7 +89,7 @@ try {
   await fallback.close();
 
   const probe = await readFile('test/scene.fixture.js', 'utf8');
-  const entry = fileURLToPath(new URL('viewer.js', import.meta.resolve('@2d3d/scene-kit/template')));
+  const entry = fileURLToPath(new URL('viewer.js', import.meta.resolve('@2d3d/unfold-kit/template')));
   const sceneBundle = await rolldown({input: entry, resolve: {alias: {'@diagram-study': resolve('src/study.js')}}, plugins: [{
     name: 'scene-probe',
     transform(code, id) { if (id === entry) return `${code}\n${probe}`; },

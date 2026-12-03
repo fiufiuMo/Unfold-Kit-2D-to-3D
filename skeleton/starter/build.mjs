@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildPage as buildExplanation} from '@2d3d/scene-kit/template';
+import {buildPage as buildExplanation} from '@2d3d/unfold-kit/template';
 
 const local = path => fileURLToPath(new URL(path, import.meta.url));
 export const buildPage = options => buildExplanation({studyModule: local('src/study.js'), ...options});

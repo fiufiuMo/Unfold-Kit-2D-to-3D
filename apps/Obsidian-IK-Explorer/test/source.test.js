@@ -1,19 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSource,linkedFigure,authoringPrompt} from '../extension/source.js';
+import {linkedFigure} from '../extension/source.js';
 import {FIGURE_START_POSE,solveFigure,validateState,stateFromHash} from '../src/session.js';
 import {forward} from '../src/kinematics.js';
-const source={pageUrl:'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#Analytical_IK_in_3D',imageUrl:'https://motion.cs.illinois.edu/RoboticSystems/figures/modeling/ik_2R.png',heading:'General discussion',caption:'Figure 1: two solutions',imageData:'data:image/png;base64,aGVsbG8='};
-test('match the selected figure independently of a stale section fragment; preserve source context',()=>{
- const s=validateSource(source,{requireImage:true});
- assert.equal(linkedFigure(s),'2r');assert.equal(s.heading,'General discussion');assert.equal(s.pageUrl,source.pageUrl);assert.equal(s.imageData,source.imageData);
- assert.equal(linkedFigure({...s,imageUrl:s.imageUrl.replace('ik_2R','ik_2Rb')}),'2r-construction');
- assert.equal(linkedFigure({...s,imageUrl:s.imageUrl.replace('ik_2R','jacobian')}),null);
- assert.equal(linkedFigure({...s,pageUrl:'https://example.org/RoboticSystems/InverseKinematics.html'}),null);
- assert.throws(()=>validateSource({...source,pageUrl:'javascript:alert(1)'}));
- assert.throws(()=>validateSource({...source,imageData:'data:image/svg+xml,<script>oops</script>'}));
- assert.throws(()=>validateSource({...source,imageData:''},{requireImage:true}));
- assert.match(authoringPrompt('Compare the elbows'),/Compare the elbows/);
+const source={pageUrl:'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#Analytical_IK_in_3D',imageUrl:'https://motion.cs.illinois.edu/RoboticSystems/figures/modeling/ik_2R.png'};
+test('match the selected textbook image even when the section fragment is stale',()=>{
+ assert.equal(linkedFigure(source),'2r');
+ assert.equal(linkedFigure({...source,imageUrl:source.imageUrl.replace('ik_2R','ik_2Rb')}),null);
+ assert.equal(linkedFigure({...source,imageUrl:source.imageUrl.replace('ik_2R','jacobian')}),null);
+ assert.equal(linkedFigure({...source,pageUrl:'https://example.org/RoboticSystems/InverseKinematics.html'}),null);
+ assert.equal(linkedFigure(undefined),null);
+ assert.equal(linkedFigure({...source,imageUrl:'invalid'}),null);
 });
 test('2R branches reach one target in one fixed plane, including boundaries and folded singularity',()=>{
  const lengths={h:1.2,a:2.4,b:1.8};

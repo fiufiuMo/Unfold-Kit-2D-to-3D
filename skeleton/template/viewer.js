@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {bindCameraControls, panCamera, projectPoint, createViewport, createViewTransition, interpolateView, frameCamera, rayFromPointer, pickPart} from '@2d3d/scene-kit';
+import {bindCameraControls, panCamera, projectPoint, createViewport, createViewTransition, interpolateView, frameCamera, rayFromPointer, pickPart} from '@2d3d/unfold-kit';
 import {parts, views as presets, study, describeProgress, buildModel} from '@diagram-study';
 
 const $ = id => document.getElementById(id), stage = $('stage');

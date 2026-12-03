@@ -6,12 +6,11 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.js",
-    "test:e2e": "node --test test/host.e2e.js && node test/browser.mjs && node test/figure-two.mjs",
-    "dev": "python3 -m http.server 5186 --directory dist --bind 127.0.0.1",
-    "install:bridge": "node bridge/install.mjs"
+    "test:e2e": "node test/browser.mjs && node test/figure-two.mjs",
+    "dev": "python3 -m http.server 5186 --directory dist --bind 127.0.0.1"
   },
   "dependencies": {
-    "@2d3d/scene-kit": "file:../../skeleton",
+    "@2d3d/unfold-kit": "file:../../skeleton",
     "three": "0.187.0"
   },
   "devDependencies": {

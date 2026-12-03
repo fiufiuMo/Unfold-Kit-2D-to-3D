@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {createExplanationScene} from '@2d3d/scene-kit/template/scene';
-import {bindCameraControls,frameCamera,panCamera,projectPoint,rayFromPointer} from '@2d3d/scene-kit';
+import {createExplanationScene} from '@2d3d/unfold-kit/template/scene';
+import {bindCameraControls,frameCamera,panCamera,projectPoint,rayFromPointer} from '@2d3d/unfold-kit';
 import {FIGURE_START_POSE,solveFigure,stateFromHash,validateState} from './session.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {buildModel} from './model.js';
@@ -9,7 +9,7 @@ import {solveSpatial,forward,clamp,degrees,wrap} from './kinematics.js';
 const $=id=>document.getElementById(id), stage=$('stage');
 const params=new URLSearchParams(location.search), mode=params.get('mode')||document.body.dataset.mode;
 const construction=mode==='2r-construction', planar=construction||mode==='2r';
-const capturedFrame=construction&&parent!==window, embedded=capturedFrame||params.has('embed');
+const embedded=params.has('embed');
 document.body.classList.toggle('construction',construction);
 document.body.classList.toggle('embedded',embedded);document.body.classList.toggle('planar-study',planar);
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -395,15 +395,14 @@ let planeDragging=false;
 function movePlanar(e){const rect=$('planar').getBoundingClientRect(),scale=92/Math.max(state.lengths.a+state.lengths.b,4.2/rigScale),u=((e.clientX-rect.left)*280/rect.width-140)/scale,z=(108-(e.clientY-rect.top)*210/rect.height)/scale+state.lengths.h,yaw=lastQ[0];setTarget([clamp(u*Math.cos(yaw),-8,8),clamp(u*Math.sin(yaw),-8,8),clamp(z,-8,8)]);}
 $('planar').onpointerdown=e=>{stop();planeDragging=true;$('planar').setPointerCapture(e.pointerId);movePlanar(e);};$('planar').onpointermove=e=>{if(planeDragging)movePlanar(e);};$('planar').onpointerup=$('planar').onpointercancel=()=>planeDragging=false;
 function publishState(){
-  if(!embedded||capturedFrame)return;
+  if(!embedded)return;
   parent.postMessage({type:'ik-state',state:validateState(state,planar)},location.origin==='null'?'*':location.origin);
 }
 addEventListener('message',event=>{
-  if(!embedded||event.source!==parent)return;
-  if(event.data?.type==='ik-layout'&&typeof event.data.compact==='boolean'&&(capturedFrame||event.origin===location.origin)){
+  if(!embedded||event.source!==parent||event.origin!==location.origin)return;
+  if(event.data?.type==='ik-layout'&&typeof event.data.compact==='boolean'){
     document.body.classList.toggle('embedded',event.data.compact);measureControls();return;
   }
-  if(capturedFrame||event.origin!==location.origin)return;
   if(event.data?.type==='ik-state-request')publishState();
   if(event.data?.type==='ik-view'&&['plane','space'].includes(event.data.view))chooseView(event.data.view);
 });

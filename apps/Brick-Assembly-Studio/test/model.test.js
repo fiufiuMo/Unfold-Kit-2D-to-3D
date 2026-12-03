@@ -8,7 +8,7 @@ import {CATALOG} from '../src/catalog.js';
 import {manualRegions,validateManualRegions,pieceComparisons} from '../src/manual-map.js';
 import {createPagePlans,samplePage} from '../src/page-assembly.js';
 import {createPieceGuide,elementUses,neededLater,pieceColor} from '../src/piece-guide.js';
-import {frameCamera} from '@2d3d/scene-kit';
+import {frameCamera} from '@2d3d/unfold-kit';
 
 test('every booklet page has a nonempty model and every assembly page has its own sequence',()=>{
  const model=buildModel(),plans=createPagePlans(model.parts);

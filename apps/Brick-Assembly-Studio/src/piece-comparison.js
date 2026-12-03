@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {createViewport,frameCamera} from '@2d3d/scene-kit';
+import {createViewport,frameCamera} from '@2d3d/unfold-kit';
 import {createParts} from './cad.js';
 
 export function createPieceComparison(element,onError){
