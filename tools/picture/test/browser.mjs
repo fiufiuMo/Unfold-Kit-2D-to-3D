@@ -16,7 +16,7 @@ try {
     await page.locator('#stage[data-ready=true]').waitFor();
     assert.equal(await page.locator('#picture-warning').isVisible(), false);
   };
-  await mkdir('picture/test/artifacts', {recursive: true});
+  await mkdir('tools/picture/test/artifacts', {recursive: true});
   await open('plates');
   const stage = await page.locator('#stage').boundingBox();
   for (const y of [.5, .35, .65]) {
@@ -29,7 +29,7 @@ try {
   await page.getByRole('button',{name:'Replay placement'}).click();
   await page.waitForFunction(() => document.getElementById('readout').textContent.startsWith('2 of 3 seated.'));
   const progress = await page.locator('#explode').inputValue();
-  await page.screenshot({path:'picture/test/artifacts/plates.png', fullPage:true});
+  await page.screenshot({path:'tools/picture/test/artifacts/plates.png', fullPage:true});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('#flat').click();
   assert.equal(await page.locator('#stage').getAttribute('data-selected'), 'spacer');
@@ -47,7 +47,7 @@ try {
   await page.getByLabel('Use alternate elbow bend').check();
   const alternate = await page.locator('#readout').innerText();
   assert.equal(original.split('image pixels')[0], alternate.split('image pixels')[0]);
-  await page.screenshot({path:'picture/test/artifacts/arm.png', fullPage:true});
+  await page.screenshot({path:'tools/picture/test/artifacts/arm.png', fullPage:true});
   assert.notEqual(original.match(/angle (-?\d+)/)[1], alternate.match(/angle (-?\d+)/)[1]);
   await page.locator('#flat').click();
   assert.equal(await page.locator('#readout').innerText(), alternate);
@@ -77,7 +77,7 @@ try {
       const imagePath = join(scratch, 'input.' + mime.split('/')[1]);
       await writeFile(imagePath, Buffer.from(encoded,'base64'));
       await writeFile(config, JSON.stringify(recipe));
-      const build = () => execFileSync(process.execPath, ['picture/build.mjs', imagePath, config]);
+      const build = () => execFileSync(process.execPath, ['tools/picture/build.mjs', imagePath, config]);
       const url = pathToFileURL(join(scratch, 'dist/arm.html')).href;
       build();
       await page.goto(url);

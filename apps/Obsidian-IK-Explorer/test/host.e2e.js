@@ -4,7 +4,11 @@ import {spawn} from 'node:child_process';
 import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-test('native framing creates a real job, preserves source image/context and serves only the built artifact',{timeout:20000},async()=>{
+for (const [template, imageUrl, expectedPage] of [
+ ['IK explorer', 'https://motion.cs.illinois.edu/RoboticSystems/figures/modeling/ik_2R.png', /Inverse Kinematics/],
+ ['Figure 2 IK explorer','https://motion.cs.illinois.edu/RoboticSystems/figures/modeling/ik_2Rb.png', /<body data-mode="2r-construction">/],
+ ['editable starter', 'https://example.org/diagram.png', /Inside the enclosure/],
+]) test(`native host builds the ${template} and serves only its page`, {timeout:20000}, async()=>{
  const bin=await mkdtemp(join(tmpdir(),'ik-native-test-')),quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
  await writeFile(join(bin,'kiro-cli'),'#!/bin/sh\nexec '+quote(process.execPath)+' '+quote(resolve('test/fixtures/host-agent.mjs'))+'\n',{mode:0o700});
  const child=spawn(process.execPath,['bridge/host.mjs'],{env:{...process.env,PATH:bin+':'+process.env.PATH},stdio:['pipe','pipe','pipe']});
@@ -23,7 +27,7 @@ test('native framing creates a real job, preserves source image/context and serv
    }
   });
  });
- const source={pageUrl:'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#Analytical_IK_in_3D',imageUrl:'https://motion.cs.illinois.edu/RoboticSystems/figures/modeling/ik_2R.png',heading:'General discussion',caption:'Figure 1',imageData:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX1sAAAAASUVORK5CYII='};
+ const source={pageUrl:'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#Analytical_IK_in_3D',imageUrl,heading:'General discussion',caption:'Figure 1',imageData:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX1sAAAAASUVORK5CYII='};
  try{
   send({type:'generate',source,question:'Compare the two bends',agent:'kiro'});
   const ready=await finished;
@@ -32,7 +36,7 @@ test('native framing creates a real job, preserves source image/context and serv
   assert.equal(saved.pageUrl,source.pageUrl);assert.equal(saved.heading,source.heading);
   assert.equal((await readFile(join(folder,'source.png'))).toString('base64'),source.imageData.split(',')[1]);
   assert.match(await readFile(join(folder,'REQUEST.md'),'utf8'),/Compare the two bends/);
-  const response=await fetch(ready.url);assert.equal(response.status,200);assert.match(await response.text(),/Inverse Kinematics/);
+  const response=await fetch(ready.url);assert.equal(response.status,200);assert.match(await response.text(),expectedPage);
   const preview=new URL(ready.url);assert.equal(preview.hostname,'127.0.0.1');
   assert.equal((await fetch(preview.origin+'/source.json')).status,404);
   assert.match(response.headers.get('content-security-policy'),/connect-src 'none'/);

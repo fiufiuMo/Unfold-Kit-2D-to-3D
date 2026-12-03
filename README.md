@@ -1,6 +1,12 @@
 # Skeleton Crew · From drawing to model
 
-**A reusable coding template for building interactive 3D explanations from 2D diagrams.** It is designed to shorten authoring time, reduce repeated code and context, and give readers consistent controls. Brick Assembly Studio connects a printed step to a piece placement. Obsidian IK Explorer connects a textbook figure to the poses that reach a chosen target. Both execute the shared scene template with their own source mapping, model and interaction rules. [Template and source map](packages/scene-kit/template/README.md)
+**The competition template is in `skeleton/`.** It provides reusable code for building interactive 3D explanations from 2D diagrams, with the aim of shortening authoring time, reducing repeated code and context, and giving readers consistent controls.
+
+| Directory | Purpose |
+| --- | --- |
+| [`skeleton/`](skeleton/README.md) | Scene Kit and the editable starter for new explanations. |
+| [`apps/`](#run-the-two-applications) | Brick Assembly Studio connects a printed step to a piece placement. Obsidian IK Explorer connects a textbook figure to the poses that reach a target. |
+| [`tools/picture/`](tools/picture/examples/README.md) | Optional command-line tool for turning an annotated assembly plan or two-link arm diagram into a standalone page. |
 
 ## Run the two applications
 
@@ -22,9 +28,9 @@ Brick's physical booklet belongs to LEGO. A clean build provides the publisher l
 
 ## Adapt the template
 
-Start with the reference application whose interaction matches the diagram. Change its source mapping, geometry and teaching behavior. Both applications reuse the scene, camera, pointer, rendering and bundling code. The template guide maps each responsibility to its implementation in both projects. [Reference implementations](packages/scene-kit/template/README.md#where-to-adapt-each-explanation) · [Shared viewer API](packages/scene-kit/README.md)
+Start with the reference application whose interaction matches the diagram. Change its source mapping, geometry and teaching behavior. Both applications reuse the scene, camera, pointer, rendering and bundling code. The template guide maps each responsibility to its implementation in both projects. [Reference implementations](skeleton/template/README.md#where-to-adapt-each-explanation) · [Shared viewer API](skeleton/README.md)
 
-The repository also includes a compact authoring route for rectangular footprints and two-link diagrams. Its recorded token counts measure the recipe files and reading context. End-to-end authoring time and token savings for the full applications have not been benchmarked. [Picture authoring](AGENTS.md) · [Measurement details](picture/examples/README.md#authoring-context-measured)
+The optional authoring tool in `tools/picture/` builds a page from an annotated assembly plan or two-link diagram. Its recorded token counts measure the recipe files and reading context. End-to-end authoring time and token savings for the full applications have not been benchmarked. [Picture authoring](AGENTS.md) · [Measurement details](tools/picture/examples/README.md#authoring-context-measured)
 
 ## Checks and credits
 
@@ -35,4 +41,10 @@ npm run test:e2e -w brick-assembly-studio -w obsidian-ik-explorer
 
 Build first. Browser checks use installed Chrome. IK's unpacked-extension checks also use Chrome for Testing. Set `IK_EXTENSION_CHROME` to its executable if it is outside the discovered macOS Playwright cache. The native-host fixture starts a loopback preview. Ordinary standalone pages require neither an extension nor an agent login. [IK development notes](apps/Obsidian-IK-Explorer/README.md)
 
-Codex recovered the original viewport and transition code from [the draft repository](https://github.com/Yulufu/Kiro_compitition/tree/61ba5d2ecb756d95da8c19d6cc05d252f78636a4/packages/scene-kit) and the starter, prepared the current steering and spec, and carried out the authoring trial. The draft also identifies Codex as the author of its original steering. IK includes a Kiro CLI adapter tested against a local ACP fixture. There is no recorded live Kiro contribution to this build. [Kiro steering](.kiro/steering/scene-kit.md) · [Spec](.kiro/specs/scene-kit/design.md) · [Asset credits](NOTICE.md)
+## How we used Kiro and Codex
+
+We worked in Kiro IDE throughout development. We used Kiro for planning and debugging, and to generate the interactive Figure 2 study in Obsidian IK Explorer. In that study, the reader chooses an elbow bend and turns the shoulder to see how either pose brings the tip to the same target. [Obsidian IK Explorer](apps/Obsidian-IK-Explorer/README.md)
+
+We used Codex to recover the viewport, camera transitions and starter from the draft repository, prepare the current steering instructions and spec, and run the picture-authoring trial. The draft also credits Codex for its original steering instructions. [Draft repository](https://github.com/Yulufu/Kiro_compitition/tree/61ba5d2ecb756d95da8c19d6cc05d252f78636a4/packages/scene-kit) · [Steering](.kiro/steering/scene-kit.md) · [Spec](.kiro/specs/scene-kit/design.md) · [Authoring trial](tools/picture/examples/README.md#authoring-context-measured)
+
+For code, drawing and model licenses, see the [asset credits](NOTICE.md).

@@ -43,7 +43,7 @@ test('rebuilding bad input leaves the previous portable page intact', async () =
   const dir = await mkdtemp(join(tmpdir(),'picture-test-'));
   try {
     const path = join(dir,'edit.json'), image = sample('plates.png');
-    const build = () => execFileSync(process.execPath, ['picture/build.mjs', fileURLToPath(image), path], {stdio:'pipe'});
+    const build = () => execFileSync(process.execPath, ['tools/picture/build.mjs', fileURLToPath(image), path], {stdio:'pipe'});
     const raw = JSON.parse(await readFile(sample('plates.json')));
     await writeFile(path, JSON.stringify({...raw, question:'What does <cap> mean?'}));
     build();

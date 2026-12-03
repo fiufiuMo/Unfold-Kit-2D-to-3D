@@ -1,4 +1,12 @@
-# Scene kit
+# Competition template · Scene Kit
+
+This directory is the competition submission. The package `@2d3d/scene-kit` provides the reusable code. The editable project in `starter/` uses the package to turn a drawing into an interactive explanation.
+
+- **Start a new explanation** with the [editable starter](starter/README.md).
+- **Run the starter** from the repository root with `npm ci`, then `npm run dev`.
+- **Build both demonstrations** with `npm run build:template`. The [implementation guide](template/README.md) traces the shared code through Brick Assembly Studio and Obsidian IK Explorer.
+
+## Shared runtime
 
 The [interactive diagram template](template/README.md) runs the Brick and IK scenes using the runtime functions below. They share the host’s Three.js `0.187.0` instance. The Node build entry uses Rolldown.
 

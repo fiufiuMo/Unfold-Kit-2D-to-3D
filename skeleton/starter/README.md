@@ -1,13 +1,13 @@
 # Enclosure starter for a custom interaction
 
-This sample answers “What holds the circuit board above the case floor?” by letting the reader lift the board. Copy it when you want to author a new interaction. For selected-piece replay or comparing elbow poses, start with the [assembly and arm recipes](../../picture/examples/README.md). All three use the same viewer mechanics. [Scene Kit](../../packages/scene-kit/README.md)
+This sample answers “What holds the circuit board above the case floor?” by letting the reader lift the board. Copy it when you want to author a new interaction. For selected-piece replay or comparing elbow poses, start with the [assembly and arm recipes](../../tools/picture/examples/README.md). All three use the same viewer mechanics. [Scene Kit](../../skeleton/README.md)
 
 | File | Role |
 | --- | --- |
 | [src/source.svg](src/source.svg) | Draw the selectable regions and give each part an ID. |
 | [src/experience.js](src/experience.js) | Define the question, part descriptions, progress readout and camera presets. |
 | [src/model.js](src/model.js) | Build the 3D parts and define how they move. |
-| [src/study.js](src/study.js) | Export the study to the [shared page template](../../packages/scene-kit/template/README.md). The build imports its viewer, markup and styles. |
+| [src/study.js](src/study.js) | Export the study to the [shared page template](../../skeleton/template/README.md). The build imports its viewer, markup and styles. |
 
 ## Try the enclosure
 
@@ -18,12 +18,12 @@ From the repository root run `npm ci` and `npm run build -w @2d3d/starter`. Open
 For a rectangular assembly plan or planar arm, use [the one-file picture recipe](../../AGENTS.md). For a custom interaction, copy this directory into the workspace:
 
 ```sh
-cp -R templates/starter apps/my-study
+cp -R skeleton/starter apps/my-study
 npm pkg set name=my-study --prefix apps/my-study
 npm install
 ```
 
-In the copy edit [the source map](src/source.svg), [question and descriptions](src/experience.js), [3D geometry and movement](src/model.js) and [the behavior check](test/model.test.js). Match the stable IDs in the map, descriptions and model groups. Only inline trusted, locally authored SVG. For study-specific controls, see the two [picture interactions](../../picture/runtime.js) and their [build entry](../../picture/build.mjs). Run `npm run build -w my-study`, `npm test -w my-study` and `npm run test:e2e -w my-study` before handing over the page.
+In the copy edit [the source map](src/source.svg), [question and descriptions](src/experience.js), [3D geometry and movement](src/model.js) and [the behavior check](test/model.test.js). Match the stable IDs in the map, descriptions and model groups. Only inline trusted, locally authored SVG. For study-specific controls, see the two [picture interactions](../../tools/picture/runtime.js) and their [build entry](../../tools/picture/build.mjs). Run `npm run build -w my-study`, `npm test -w my-study` and `npm run test:e2e -w my-study` before handing over the page.
 
 Supply motion bounds for every supported pose. For the enclosure, the two endpoints enclose the lift and slide because each coordinate moves in one direction. Include intermediate extrema when authoring rotations or curved paths. [Model](src/model.js) · [Source drawing](src/source.svg) · [Asset terms](../../NOTICE.md)
 

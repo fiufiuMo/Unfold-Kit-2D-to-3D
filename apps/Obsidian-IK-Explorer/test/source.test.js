@@ -7,6 +7,7 @@ const source={pageUrl:'https://motion.cs.illinois.edu/RoboticSystems/InverseKine
 test('match the selected figure independently of a stale section fragment; preserve source context',()=>{
  const s=validateSource(source,{requireImage:true});
  assert.equal(linkedFigure(s),'2r');assert.equal(s.heading,'General discussion');assert.equal(s.pageUrl,source.pageUrl);assert.equal(s.imageData,source.imageData);
+ assert.equal(linkedFigure({...s,imageUrl:s.imageUrl.replace('ik_2R','ik_2Rb')}),'2r-construction');
  assert.equal(linkedFigure({...s,imageUrl:s.imageUrl.replace('ik_2R','jacobian')}),null);
  assert.equal(linkedFigure({...s,pageUrl:'https://example.org/RoboticSystems/InverseKinematics.html'}),null);
  assert.throws(()=>validateSource({...source,pageUrl:'javascript:alert(1)'}));
@@ -31,6 +32,10 @@ test('popout serialization preserves domain and camera state; rejects malformed 
  assert.throws(()=>validateState({...state,target:[0,NaN,0]},true));
  assert.throws(()=>validateState({...state,target:[0,1,0]},true));
  assert.throws(()=>validateState({...state,zoom:0},true));
+ for(const [phi,zoom] of [[-Math.PI/2+.001,.45],[Math.PI/2-.001,3]]){
+  const view={...state,phi,zoom,plane:false};
+  assert.deepEqual(stateFromHash('#state='+encodeURIComponent(JSON.stringify(view)),true),view);
+ }
  for(const cameraPan of [null,[0,0],[0,NaN,0],[0,Infinity,0],[0,101,0],['1',0,0]])assert.throws(()=>validateState({...state,cameraPan},true));
  const {cameraPan,...legacy}=state;
  assert.deepEqual(validateState(legacy,true).cameraPan,[0,0,0]);

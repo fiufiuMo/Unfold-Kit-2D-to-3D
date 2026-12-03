@@ -21,7 +21,7 @@ function render(value){
   $('source-image').alt=source.alt||'Selected source figure';$('source-title').textContent=source.caption||source.alt||'Selected image';
   $('caption').textContent=source.caption;$('page-url').textContent=source.pageUrl;$('heading').textContent=source.heading||'No heading found';$('context').textContent=source.context;
   $('source-link').href=source.pageUrl;$('generate').disabled=!source.imageData;$('export').disabled=!source.imageData;
-  const linked=linkedFigure(source);
+  const linked=linkedFigure(source)==='2r';
   $('experience').hidden=!linked;$('notice').textContent=linked?'Linked to Figure 1 · compare the two bends':source.imageData?'Image captured. Describe the experience to create with your agent.':'Bring the whole image into view and select it again to capture its pixels.';
   if(linked){
     $('experience-title').textContent='One target, two solutions';$('provenance').textContent='Choose a destination → move with Solution A or B';$('model-note').hidden=false;
@@ -41,10 +41,16 @@ $('popout').onclick=async()=>{
     await chrome.windows.create({url,type:'popup',width:1440,height:1000});
   }catch(error){fail(error);}
 };
+function syncViewerLayout(){
+  if(!generatedUrl||source&&linkedFigure(source)==='2r-construction'){
+    $('viewer').contentWindow?.postMessage({type:'ik-layout',compact:!document.body.classList.contains('expanded')},generatedUrl?'*':ownOrigin);
+  }
+}
+$('viewer').addEventListener('load',syncViewerLayout);
 $('expand').onclick=()=>{
   const expanded=document.body.classList.toggle('expanded');
   $('expand').textContent=expanded?'Collapse':'Expand';$('expand').setAttribute('aria-pressed',expanded);
-  if(!generatedUrl)$('viewer').contentWindow.postMessage({type:'ik-layout',compact:!expanded},ownOrigin);
+  syncViewerLayout();
 };
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('expanded'))$('expand').click();});
 $('generate').onclick=async()=>{

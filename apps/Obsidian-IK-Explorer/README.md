@@ -22,6 +22,8 @@ The 2R study opens at **Start (a)**, labeled **Fixed pose**. The arm stays still
 
 Both joints remain in one fixed plane even when you orbit the model. X and Y are measured from the shoulder; the renderer retains its original Z-up domain coordinates internally. Positive displayed q₁/q₂ rotate counterclockwise in the source plane. A fixed pedestal is illustrative, not a third movable joint. Start/solution selection survives view changes, expansion and opening a new window; Reset returns to Start. Existing shared links retain their original pose and stable branch IDs.
 
+The 3D view opens with the arm and its floor shadow. Turn on **Overlays → Plane guides** to see the target’s dashed projection lines.
+
 Drag away from the red target to orbit. Shift-drag, right-drag, or drag with two fingers to pan left/right and up/down; scroll or pinch to zoom. With the viewport focused, Shift + arrow keys pan and Home recenters the camera. The ↺ button also recenters without changing the target, pose, or lesson. Camera panning survives view changes, sidebar expansion and opening a new window.
 
 The 2D/3D buttons and slider move the camera and change the model's presentation without changing its target or solution. The two exploration ideas are freely selectable; there is no quiz or required sequence.
@@ -40,7 +42,7 @@ If the sidebar shows a build error, run the build command again, click **Reload*
 
 The sidebar keeps the actual image pixels, exact page URL (including any fragment), image URL, title, nearest preceding heading, caption, selected text and nearby text. The address-bar fragment can point to a different section after scrolling; it does not override the selected figure. Cross-origin images can use a visible-image crop when browser permissions allow it; otherwise the sidebar asks you to bring the whole image into view and select it again.
 
-The prepared link matches the source page and exact Figure 1 image path. Figure 2, Jacobian figures and arbitrary images are not mislabeled as this study.
+The prepared link matches the source page and exact Figure 1 image path. Creating a study for Figure 2 starts from the same mechanical IK Explorer. Its shoulder slider shows how each elbow bend rotates onto the target. Other source images use the general starter.
 
 ## Connect your own coding agent
 
@@ -52,13 +54,13 @@ For an automatic local handoff, install and sign in to **Kiro CLI** or **Codex C
 npm run install:bridge -w obsidian-ik-explorer -- YOUR_EXTENSION_ID
 ```
 
-The installer registers a Chrome native-messaging host for that extension only, on macOS or Linux. It writes a launcher in `bridge/` and a host registration in your user Chrome configuration. Reinstall the registration if you move the repository or change extension ID. It does not read or change your credentials.
+The installer registers a Chrome native-messaging host for that extension only, on macOS or Linux. On macOS it installs the bridge, study templates and build dependencies under `~/Library/Application Support/IK Explorer/`, so Chrome can launch it when the checkout is on an external drive. Generated jobs live under `apps/Obsidian-IK-Explorer/.agent-jobs/` in that copy. On Linux the launcher uses the checkout. Rerun the installer after updating the bridge or changing the extension ID. It does not read or change your credentials.
 
 In the sidebar, enter a question, choose your agent and click **Create with my agent**. This sends the selected image and captured context through your installed CLI and account; no model API key is needed by this project. Account usage is governed by the chosen agent.
 
 - Kiro uses [ACP over stdio](https://kiro.dev/docs/cli/acp/), with image content, progress, cancellation and tool-permission requests displayed in the sidebar. An authentication error asks you to run `kiro-cli login`.
 - Codex uses `codex exec --json --image` with workspace-write sandboxing. If a task needs approval that noninteractive execution cannot obtain, continue in the agent's own interface.
-- Each request creates `.agent-jobs/<id>/` containing `source.png`, `source.json`, `REQUEST.md`, authoring guidance, the scene kit and an editable app copy. Figure 1 starts with this explorer; other figures start with the shared starter.
+- Each request creates `.agent-jobs/<id>/` containing `source.png`, `source.json`, `REQUEST.md`, authoring guidance, the scene kit and an editable app copy. Figures 1 and 2 start with this explorer. Other figures start with the shared starter.
 - Existing installed dependency directories are linked for builds. Keep those dependencies unchanged. The workspace copy is not an OS security boundary; the agent retains its own permissions.
 - Only an actual built artifact is marked generated. A single-file preview is served on a random local URL and embedded separately from extension privileges. Keep Chrome/the bridge connected while using that URL. The files remain after disconnect.
 - **Stop** terminates the current local agent process group. Job files are retained. The first version runs one request at a time.
@@ -81,7 +83,7 @@ Checks cover planar/spatial inverse solutions, boundaries, state validation, sou
 
 ## Architecture and limits
 
-`packages/scene-kit` now owns viewport lifecycle, framing, camera input, projection, pointer rays and interpolation for this app. Its template build entry also bundles the standalone viewer. An app-owned world transform retains the original Z-up kinematics while using the kit's Y-up camera. Geometry, IK math, source matching, UI and agent adapters remain here.
+`skeleton` now owns viewport lifecycle, framing, camera input, projection, pointer rays and interpolation for this app. Its template build entry also bundles the standalone viewer. An app-owned world transform retains the original Z-up kinematics while using the kit's Y-up camera. Geometry, IK math, source matching, UI and agent adapters remain here.
 
 The original 3R study solves position-only Z–Y–Y inverse kinematics with unrestricted angles. The 2R mode fixes base yaw and has only two movable joints. Neither model imposes joint limits, collisions, orientation constraints or hardware calibration. See [RESEARCH.md](RESEARCH.md) for the original derivation.
 

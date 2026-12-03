@@ -7,10 +7,14 @@ export function solveFigure(target, lengths, freeShoulder = 0) {
   return {...result, rho:Math.abs(x), onAxis:false, freeShoulder:result.kind==='infinite',
     solutions:result.solutions.map(([s,e],i)=>({key:`front-${i}`, side:1, elbow:i, q:[0,s,e]}))};
 }
-const numbers={pathTime:[0,1e9],step:[0,3],solid:[0,1],freeYaw:[-Math.PI,Math.PI],freeShoulder:[-Math.PI,Math.PI],theta:[-1e5,1e5],phi:[-1.2,1.57],zoom:[.55,2]};
+const numbers={pathTime:[0,1e9],step:[0,3],solid:[0,1],freeYaw:[-Math.PI,Math.PI],freeShoulder:[-Math.PI,Math.PI],theta:[-1e5,1e5],phi:[-Math.PI/2,Math.PI/2],zoom:[.45,3]};
 export function validateState(input, planar=false) {
   if (!input || typeof input!=='object') throw new TypeError('Invalid explorer state.');
   const result={};
+  if(input.shoulderTurn!==undefined){
+    if(!planar||!Number.isFinite(input.shoulderTurn)||input.shoulderTurn<0||input.shoulderTurn>100)throw new RangeError('Invalid shoulder rotation progress.');
+    result.shoulderTurn=input.shoulderTurn;
+  }
   result.starting=input.starting===undefined?false:input.starting;
   if(typeof result.starting!=='boolean'||(!planar&&result.starting))throw new TypeError('Invalid starting pose.');
   for(const [key,[min,max]] of Object.entries(numbers)) {

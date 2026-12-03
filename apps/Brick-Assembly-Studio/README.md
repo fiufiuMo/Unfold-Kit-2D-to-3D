@@ -45,7 +45,7 @@ LDraw is community CAD, not LEGO manufacturing CAD. The six assemblies and 13 le
 
 Node.js 22.13+:
 
-This app imports camera transitions, camera input, projection, picking and viewport lifecycle from `@2d3d/scene-kit`. From the repository root, use `npm install` and `npm run dev:bricks`. Keep `packages/scene-kit` beside `apps/` when copying the source; the built HTML remains standalone. See [the template guide](../../packages/scene-kit/template/README.md).
+This app imports camera transitions, camera input, projection, picking and viewport lifecycle from `@2d3d/scene-kit`. From the repository root, use `npm install` and `npm run dev:bricks`. Keep `skeleton` beside `apps/` when copying the source; the built HTML remains standalone. See [the template guide](../../skeleton/template/README.md).
 
 ```sh
 npm install

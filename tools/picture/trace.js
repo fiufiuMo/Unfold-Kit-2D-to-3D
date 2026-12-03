@@ -1,5 +1,5 @@
 // Coordinates are pixels in the source, with the origin at its upper left.
-import {solvePlanar} from '../apps/Obsidian-IK-Explorer/src/kinematics.js';
+import {solvePlanar} from '../../apps/Obsidian-IK-Explorer/src/kinematics.js';
 
 const point = (p, width, height) => Array.isArray(p) && p.length === 2 &&
   p.every(Number.isFinite) && p[0] >= 0 && p[0] <= width && p[1] >= 0 && p[1] <= height;
