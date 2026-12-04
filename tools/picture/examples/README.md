@@ -34,7 +34,7 @@ npm run picture -- path/to/sketch.png
 
 Save the recipe as `sketch.json` first. The command builds `path/to/dist/sketch.html`. It also accepts JPEG/WebP and an explicit JSON path. Open the page. Check the source alignment, select a part, and test the placement or both elbow poses through a view change. Return the HTML, picture and editable JSON.
 
-For other geometry, use the [custom starter](../../../skeleton/starter/README.md).
+For other geometry, use the [custom starter](../../../unfold-kit/starter/README.md).
 
 ## Authoring context measured
 

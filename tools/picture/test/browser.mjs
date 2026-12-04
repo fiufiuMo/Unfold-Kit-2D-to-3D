@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 
 const browser = await chromium.launch({channel:'chrome', headless:true});
 try {
-  const page = await browser.newPage();
+  const page = await browser.newPage({offline: true});
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const open = async name => {

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {"node": ">=22.13.0"},
-  "workspaces": ["skeleton", "skeleton/starter", "apps/*"],
+  "workspaces": ["unfold-kit", "unfold-kit/starter", "apps/*"],
   "scripts": {
     "build:template": "npm run build -w brick-assembly-studio -w obsidian-ik-explorer",
     "picture": "node tools/picture/build.mjs",

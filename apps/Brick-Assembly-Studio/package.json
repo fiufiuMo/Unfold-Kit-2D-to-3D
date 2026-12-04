@@ -10,7 +10,7 @@
     "test:e2e": "node test/checkout.mjs"
   },
   "dependencies": {
-    "@2d3d/unfold-kit": "file:../../skeleton",
+    "@2d3d/unfold-kit": "file:../../unfold-kit",
     "pdfjs-dist": "6.5.438",
     "three": "0.187.0"
   },

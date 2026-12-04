@@ -11,7 +11,7 @@ const region = part => '#drawing [data-part="' + part.id + '"]';
 
 const browser = await chromium.launch({channel: 'chrome', headless: true});
 try {
-  const page = await browser.newPage({viewport: {width: 1280, height: 900}}), errors = [];
+  const page = await browser.newPage({offline: true, viewport: {width: 1280, height: 900}}), errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(pathToFileURL(resolve('dist/index.html')).href);
   await page.locator('#stage[data-ready=true]').waitFor();
@@ -73,7 +73,7 @@ try {
   assert.equal(await page.locator('#part-name').innerText(), subject.name);
   assert.deepEqual(errors, []);
 
-  const fallback = await browser.newPage();
+  const fallback = await browser.newPage({offline: true});
   await fallback.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...options) {

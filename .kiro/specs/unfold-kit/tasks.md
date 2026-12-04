@@ -1,7 +1,18 @@
-# Acceptance tasks
+# Implementation Plan: Unfold Kit
 
-- Trace a picked brick into placement playback and a moved IK target into two solutions. Inspect both uses before changing the kit.
-- Restore the shared dependency and expose one workspace install. Preserve each app's controls, source references and asset notices.
-- Exercise source → model → readout, partial placement or a chosen pose across camera changes, keyboard, reduced motion, reset and failure handling in both references.
-- Build a clean checkout and run unit and browser checks. Exercise Brick with the optional manual separately.
-- Use Brick Assembly Studio and Obsidian IK Explorer as the acceptance cases. Document tool attribution from actual runs.
+- [x] 1. Document the two viewer routes and the manual [authoring procedure](../../../unfold-kit/AUTHORING.md). The two app specs show what each reader can investigate. (Requirements 1–3)
+- [ ] 2. Save a Kiro workflow that follows the guide. Exercise creation, resume, a fresh reviewer, a repair, an author dispute and the retry limit. Tie results to the exact page reviewed. (Requirements 2–3)
+- [ ] 3. Wire authoring steering and the model-test save hook. In a fresh Kiro session verify that the guide actually loads and the hook reports a failing test. Check in the Kiro version and observed result for each authoring version used. (Requirement 3)
+- [ ] 4. Run the repeatable repair trial in the design. Keep the before/after observations and freshly built page results. From a clean checkout run `npm ci`, `npm run build:template` and `npm test`, then open both demo pages. Repeat the exercise and clean-checkout checks when setup, guidance or the shared viewer changes. (Requirements 1, 3–4)
+- [ ] 5. Build an experience from a held-out image and record the baseline described in Requirement 4. (Requirement 4)
+
+## Task Dependency Graph
+
+```mermaid
+graph LR
+  T1[1. Guide] --> T2[2. Workflow]
+  T1 --> T3[3. Steering and hook]
+  T2 --> T4[4. Repair trial]
+  T3 --> T4
+  T4 --> T5[5. Test on a new image]
+```
