@@ -12,7 +12,7 @@ Unfold Kit helps AI agents and developers turn 2D figures into interactive 3D ex
 
 | Standalone 3D page | Chrome extension beside the textbook |
 | --- | --- |
-| <img src="docs/images/ik-explorer-standalone.png" height="220" alt="Obsidian IK Explorer showing the robot arm, target controls, and 2D schematic"> | <img src="docs/images/ik-explorer-chrome-extension.png" height="220" alt="Figure 1 in the textbook next to the 3D robot arm in the Chrome side panel"> |
+| <img src="docs/images/ik-explorer-standalone.gif" height="220" alt="Obsidian IK Explorer showing the robot arm, target controls, and 2D schematic"> | <img src="docs/images/ik-explorer-chrome-extension.gif" height="220" alt="Figure 1 in the textbook next to the 3D robot arm in the Chrome side panel"> |
 
 An interactive textbook companion that students can open beside the original figure with the Chrome extension or use on its own as an offline 3D page. In Obsidian IK Explorer, students can explore Inverse Kinematics hands-on—moving a target point in 3D space to see how a connected arm bends and adjusts to reach it.
 
@@ -24,7 +24,7 @@ An interactive textbook companion that students can open beside the original fig
 
 | Explore the complete model | Read &amp; Build alongside the booklet |
 | --- | --- |
-| <img src="docs/images/brick-assembly-studio-explore.png" height="220" alt="Explore mode showing the assembled LEGO Trick or Treat model and its labeled sections"> | <img src="docs/images/brick-assembly-studio-read-and-build.png" height="220" alt="Read and Build mode showing a selected pumpkin in House step 18 and its placement on the 3D model"> |
+| <img src="docs/images/brick-assembly-studio-explore.gif" height="220" alt="Explore mode replaying the base and porch assembly"> | <img src="docs/images/brick-assembly-studio-read-and-build.gif" height="220" alt="Read and Build mode showing the printed instructions beside the animated 3D house assembly"> |
 
 An interactive 3D assembly guide for LEGO Trick or Treat. In Explore, builders can pick a piece, replay its placement, and rotate the model to see which way it faces and how it attaches. With the original booklet included in the build, they can switch to Read & Build to follow the printed steps beside the model. Built with 2D-to-3D reconstruction, it previews a clearer, more engaging way to experience step-by-step installation and assembly guides.
 
