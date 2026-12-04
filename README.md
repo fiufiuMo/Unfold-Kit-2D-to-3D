@@ -2,7 +2,7 @@
 
 **Build, verify, and ship interactive 3D from 2D images.**
 
-Unfold Kit turns 2D figures into interactive 3D experiences with a reusable viewer and a build, review and repair loop. The loop helps authors flag unclear spatial relationships, check the built interaction against the original figure, and verify repairs. [What the kit includes](#what-unfold-kit-includes)
+Unfold Kit helps AI agents and developers turn 2D figures into interactive 3D experiences with a reusable viewer and a build, review and repair loop. The loop helps AI agents flag unclear spatial relationships, check the built interaction against the original figure, and verify repairs. [What the kit includes](#what-unfold-kit-includes)
 
 **Kiroween 2026 · Skeleton Crew.** Two standalone applications built on the same kit.
 
