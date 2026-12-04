@@ -37,7 +37,7 @@ function setShoulderTurn(percent){
 }
 let viewport,world,environment;
 let renderedPose,renderedSolid;
-let result,selected,lastQ=state.pose.slice(),model,scene,camera,floor,animation=null,poseAnimation=null,width=1,height=1,pathTime=state.pathTime,lastTime=0;
+let result,selected,lastQ=state.pose.slice(),model,scene,camera,floor,animation=null,poseAnimation=null,width=1,height=1,lastTime=0;
 // In compact layouts the 2D/3D switch overlays the top of the viewport. controlsBottom is its lower edge in stage pixels, or 0 on the full-page layout.
 const compactLayout=matchMedia('(max-width:1000px)');let controlsBottom=0;
 function measureControls(){
@@ -206,7 +206,7 @@ function setTarget(p){state.target=p;setTargets.forEach((set,i)=>set(planar&&i==
 function stop(){state.playing=false;$('trace').textContent='Play target path';$('trace').setAttribute('aria-pressed','false');}
 $('trace').onclick=()=>{state.playing=!state.playing;if(state.playing){state.starting=false;if(construction)setShoulderTurn(100);solve();}$('trace').textContent=state.playing?'Pause target path':'Play target path';$('trace').setAttribute('aria-pressed',state.playing);};
 $('reset').onclick=()=>{
-  stop();state.starting=planar;pathTime=state.pathTime=0;state.lengths={...initialLengths};if(construction)setShoulderTurn(0);
+  stop();state.starting=planar;state.pathTime=0;state.lengths={...initialLengths};if(construction)setShoulderTurn(0);
   state.key=planar?'front-1':'front-0';state.freeYaw=0;state.freeShoulder=0;state.zoom=construction?homeZoom:1;state.cameraPan=[0,0,0];
   state.solid=1;state.step=0;state.labels=true;state.plane=false;state.ghosts=planar;syncOverlays();
   $('dimensionality').value=100;$('free-yaw').value=0;$('free-shoulder').value=0;
@@ -325,8 +325,19 @@ function drawOverlay(){
   if(!selected&&!state.starting){const p=project(ps[2]);s+=svgText([p[0]+16,p[1]+15],'Last valid pose','#657078');}
   $('overlay').innerHTML=s;
 }
+function pathPoint(time){
+  const radius=(2.5+.35*Math.cos(2*time))/rigScale;
+  const yaw=planar?0:.4+.65*Math.sin(time);
+  return [radius*Math.cos(yaw),radius*Math.sin(yaw),.5*Math.sin(2*time)/rigScale];
+}
 function updateScene(now,dt){
-  if(state.playing){pathTime+=dt*.45;state.pathTime=pathTime;const r=(2.5+.35*Math.cos(pathTime*2))/rigScale,yaw=planar?0:.4+.65*Math.sin(pathTime);setTarget([r*Math.cos(yaw),r*Math.sin(yaw),state.lengths.h+(.8+.5*Math.sin(pathTime*2))/rigScale]);}
+  if(state.playing){
+    const previous=pathPoint(state.pathTime);
+    state.pathTime+=dt*.45;
+    const next=pathPoint(state.pathTime);
+    // Apply only the curve's displacement so the path follows the user's target.
+    setTarget(state.target.map((value,i)=>clamp(value+(next[i]-previous[i]),-8,8)));
+  }
   if(poseAnimation){
     const t=reduced()?1:clamp((now-poseAnimation.start)/850,0,1);
     if(construction){

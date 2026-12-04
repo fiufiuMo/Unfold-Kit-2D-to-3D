@@ -26,6 +26,7 @@ Obsidian IK Explorer helps students understand the concept of Inverse Kinematics
 3. The viewer SHALL provide a **2D schematic** for comparison with Figure 1 and a **3D assembly** students can rotate to inspect the arm from the side. Both views SHALL depict the same pose and keep the target and joint motion in one plane.
 4. The viewer SHALL let students adjust the two link lengths and identify them as illustrative dimensions.
 5. IF WebGL 2 is unavailable, THEN the viewer SHALL explain why the 3D view cannot open and keep the planar diagrams and target controls available.
+6. WHEN the student chooses **Play target path**, THEN the red target SHALL move from its current coordinates. **Pause target path** SHALL hold the target at its current point so the student can compare the two poses wherever both solutions exist, as in Figure 1(b–c).
 
 ### Requirement 2: Explore the limits
 

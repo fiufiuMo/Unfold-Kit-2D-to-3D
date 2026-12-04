@@ -4,6 +4,26 @@ import {pathToFileURL} from 'node:url';
 import {resolve,join} from 'node:path';
 import {mkdir,readFile,writeFile,mkdtemp,rm,readdir,access} from 'node:fs/promises';
 import {tmpdir,homedir} from 'node:os';
+async function assertTargetPath(page){
+ const x=page.getByLabel('X value',{exact:true});
+ await x.fill('-1.20');await x.press('Tab');
+ for(const action of ['start','resume']){
+  const sample=await page.getByRole('button',{name:'Play target path'}).evaluate(async button=>{
+   const inputs=[...document.querySelectorAll('#target-inputs input[type=number]')];
+   const position=()=>inputs.map(input=>input.valueAsNumber);
+   const before=position();
+   button.click();
+   await new Promise(requestAnimationFrame);
+   return {before,after:position()};
+  });
+  assert.ok(sample.after.every((v,i)=>Math.abs(v-sample.before[i])<.1),
+   `Path ${action} jumped from ${sample.before} to ${sample.after}`);
+  await page.waitForFunction(first=>[...document.querySelectorAll('#target-inputs input[type=number]')].some((input,i)=>Math.abs(input.valueAsNumber-first[i])>.05),sample.after);
+  await page.getByRole('button',{name:'Pause target path'}).click();
+  assert.equal(await page.locator('#residual').innerText(),'0.0000 du');
+ }
+ await page.getByRole('button',{name:'Reset',exact:true}).click();
+}
 async function assertDestinationSetup(surface){
  await surface.getByRole('button',{name:'Start (a)',exact:true}).locator('.pose-action').filter({hasText:'Fixed pose'}).waitFor();
  await surface.getByRole('button',{name:'Solution A (b)',exact:true}).locator('.pose-action').filter({hasText:'Move arm'}).waitFor();
@@ -109,7 +129,9 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url+'?mode=3r');await page.locator('canvas').waitFor();assert.equal(await page.locator('#solution-count').innerText(),'4');
+ await assertTargetPath(page);
  await page.goto(url);await page.locator('canvas').waitFor();assert.equal(await page.locator('#solution-count').innerText(),'2');
+ await assertTargetPath(page);
  assert.equal(await page.locator('#failure').isVisible(),false);
  const planeToggle=page.getByRole('button',{name:'Plane guides',exact:true});
  const planeGuide=page.locator('#overlay path[stroke="#4684a5"][stroke-dasharray="5 5"]').first();
