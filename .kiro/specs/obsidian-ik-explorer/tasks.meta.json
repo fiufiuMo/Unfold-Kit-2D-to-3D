@@ -1,6 +1,42 @@
 {
   "pbtResults": {},
   "executionHistory": {
+    "1. Implement the planar solver for Figure 1": [
+      {
+        "executionId": "24fefce9-e25c-41f4-a9c5-38e503a2515e",
+        "chatSessionId": "sess_cde997f4-96a9-47b1-8e1b-dd92a7c561b7",
+        "timestamp": 1796368102262
+      },
+      {
+        "executionId": "24fefce9-e25c-41f4-a9c5-38e503a2515e",
+        "chatSessionId": "sess_cde997f4-96a9-47b1-8e1b-dd92a7c561b7",
+        "timestamp": 1796368119112
+      }
+    ],
+    "2. Build the interactive viewer": [
+      {
+        "executionId": "24fefce9-e25c-41f4-a9c5-38e503a2515e",
+        "chatSessionId": "sess_cde997f4-96a9-47b1-8e1b-dd92a7c561b7",
+        "timestamp": 1796368122006
+      },
+      {
+        "executionId": "24fefce9-e25c-41f4-a9c5-38e503a2515e",
+        "chatSessionId": "sess_cde997f4-96a9-47b1-8e1b-dd92a7c561b7",
+        "timestamp": 1796368130818
+      }
+    ],
+    "3. Package the offline page and Chrome companion": [
+      {
+        "executionId": "24fefce9-e25c-41f4-a9c5-38e503a2515e",
+        "chatSessionId": "sess_cde997f4-96a9-47b1-8e1b-dd92a7c561b7",
+        "timestamp": 1796368133244
+      },
+      {
+        "executionId": "24fefce9-e25c-41f4-a9c5-38e503a2515e",
+        "chatSessionId": "sess_cde997f4-96a9-47b1-8e1b-dd92a7c561b7",
+        "timestamp": 1796368139221
+      }
+    ],
     "4. Build and run the automated checks": [
       {
         "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",

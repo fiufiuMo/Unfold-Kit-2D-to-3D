@@ -1,0 +1,232 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Build the CAD assembly and assign piece IDs": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369211384
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369213555
+      }
+    ],
+    "1.1 Check inventory and connections in the model tests": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369215914
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369218864
+      }
+    ],
+    "2. Implement Explore selection and placement replay": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369222053
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369225231
+      }
+    ],
+    "2.1 Cover piece selection and camera changes in browser tests": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369229557
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369233270
+      }
+    ],
+    "3. Author the booklet page plans and placement sequences": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369235919
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369240290
+      }
+    ],
+    "3.1 Check page plans and printed step boundaries in the model tests": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369243891
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369246513
+      }
+    ],
+    "4. Connect the booklet and piece tray to the model": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369248941
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369253248
+      }
+    ],
+    "4.1 Cover linked selections and playback in browser tests": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369257528
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369260990
+      }
+    ],
+    "5. Package the offline HTML and validate the booklet revision": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369264551
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369268166
+      }
+    ],
+    "6. Handle unavailable booklet and rendering features": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369270873
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369273349
+      }
+    ],
+    "6.1 Cover booklet and WebGL fallbacks in browser tests": [
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369277481
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369279632
+      }
+    ],
+    "7. Verify Explore in a clean checkout": [
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367457315
+      },
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367473618
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369282770
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369285545
+      }
+    ],
+    "8. Verify linked instructions on page 13": [
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367457367
+      },
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367474082
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369288213
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369292126
+      }
+    ],
+    "9. Verify the final connection and the step boundary": [
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367457399
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369294889
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369298273
+      }
+    ],
+    "10. Verify the booklet and rendering fallbacks": [
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367457424
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369301421
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369305885
+      }
+    ],
+    "11. Record the final verification results": [
+      {
+        "executionId": "3a8aec52-01ab-4524-bc54-36548e319c49",
+        "chatSessionId": "sess_b251309a-989b-4dc3-9e79-9c57a6d5fc28",
+        "timestamp": 1796367457449
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369309522
+      },
+      {
+        "executionId": "14a08578-0524-42a3-b274-29c549ae0858",
+        "chatSessionId": "sess_19f77f4e-8a56-4891-9d5a-e4837251402d",
+        "timestamp": 1796369314267
+      }
+    ]
+  }
+}
