@@ -15,9 +15,14 @@ npm run build:template
 
 ### IK Explorer
 
-Open `apps/Obsidian-IK-Explorer/dist/index.html` in your browser. Move the red target within reach, then click **Solution A** and **Solution B**. Watch the elbow change position while the tip reaches the same point.
+- **While reading the textbook.** In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `apps/Obsidian-IK-Explorer/extension/`. Then click Figure 1 in the chapter to open the demo beside the original drawing. [Open the textbook](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK)
+- **On its own.** After building the demos, open `apps/Obsidian-IK-Explorer/dist/index.html` in your browser. It works offline.
 
-To try it beside the textbook, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `apps/Obsidian-IK-Explorer/extension/`. Then open the chapter and click Figure 1. [Open the textbook](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK)
+In either version, drag the red target somewhere the arm can reach. Keep the target in place and switch between **Solution A (b)** and **Solution B (c)**. Watch where the elbow goes in each pose. The tip lands on the same spot both times.
+
+Select **3D assembly** and drag the view around to look at the arm from the side. Use that angle to see that both joints move in the same plane. Turn back to face the arm and compare how differently the shoulder and elbow bend to reach the same point.
+
+Now move the target farther away. At full reach, both poses become one straight arm. Move the target a little farther and the arm can no longer reach it.
 
 ### Brick Assembly Studio
 

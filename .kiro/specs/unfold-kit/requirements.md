@@ -9,37 +9,52 @@ Unfold Kit helps people and coding agents turn a 2D image into an interactive 3D
 
 The two demos show different reasons to use 3D. IK Explorer lets someone move the target in a textbook diagram and see two arm poses reach it. Brick Assembly Studio lets someone replay an instruction and look behind a piece to see where it attaches. The same approach could help someone explore a leaf cross-section or follow a furniture assembly drawing. [IK Explorer](../obsidian-ik-explorer/requirements.md) · [Brick Assembly Studio](../brick-assembly-studio/requirements.md)
 
+## Glossary
+
+- **Page starter** — An editable page with part selection, progress controls and camera presets.
+- **Picture recipe** — JSON annotations for a supported image, such as rectangular footprints or the three joints of a two-link arm.
+- **Source check** — A reader action, an expected result grounded in the source or reader’s input, and a way to verify it.
+- **Verified build** — A standalone HTML file identified by its digest, with passing source checks and agreement from an independent reviewer.
+
 ## Requirements
 
 ### Requirement 1: Reuse the viewer
 
+**User Story:** As an author, I want to reuse the viewer and build tools so I can focus on what the image shows and how readers explore it.
+
 #### Acceptance Criteria
 
-1. Authors can supply their own geometry and interactions through the page starter or build a custom interface with the kit helpers. When an existing picture recipe fits, authors can use it to populate the starter’s page template.
-2. Selection identifies the same item wherever it appears. Camera changes preserve the reader’s task. The starter provides keyboard controls, reduced motion and a reset that clears selection and progress, restores the assembled pose and returns to the default view. A custom interface defines its own reset.
-3. Each experience opens from disk as one offline HTML page. When 3D is unavailable, people can still use the source material and task readout. The page explains how to restore the 3D view.
-4. Keep domain rules in the app. A proposed shared module needs evidence that two existing consumers have the same unmet need before it enters the kit.
+1. The kit SHALL accept app-specific geometry and interactions through the page starter or shared helpers. WHEN a supported picture recipe fits, the picture builder SHALL use it to populate the starter’s page template.
+2. WHEN a reader selects a part in the drawing, controls or model, each available representation SHALL resolve to the same part. Camera changes SHALL preserve the current task, including selection and progress. The starter SHALL support keyboard controls and reduced motion. Its reset SHALL clear selection and progress, restore the assembled pose and return to the default view. A custom app SHALL define its own reset behavior.
+3. WHEN opened from disk with networking disabled, the standalone HTML SHALL support the main interaction. IF WebGL is unavailable, the source and task readout SHALL remain usable and the page SHALL explain how to restore the 3D view.
+4. Domain rules SHALL stay in the app. A new shared module SHALL require evidence that two existing consumers need the same behavior.
 
 ### Requirement 2: Build from the figure
 
+**User Story:** As an author, I want to turn an image and a question or action into checks so I know what the scene needs to show.
+
 #### Acceptance Criteria
 
-1. An image and a goal are enough to start. The goal can be a question to explore or an action to perform. Before building, record the intended interaction, the source landmarks and units, what depth means and why the chosen route fits.
-2. Derive each expected result from the figure or the reader’s input. Prefer a measurement or label when available. Credit the source and identify inferred details on the page.
-3. Ask the author before building if two readings change the answer or essential evidence is missing. An illustrative detail can proceed as a stated assumption with a check of the promised behavior.
+1. GIVEN an image and a goal, the author SHALL record the intended interaction, source landmarks and units, what depth represents and why the chosen build route fits.
+2. Each source check SHALL specify an action, an expected result and how to verify it, including a tolerance when the display rounds a measurement. The expected result SHALL come from the figure or the reader’s input, using a label or measurement where available. The page SHALL credit the source and identify inferred details.
+3. IF two readings would change the answer or essential evidence is missing, the authoring process SHALL pause for clarification before building. An illustrative detail can proceed as a stated assumption with a check for the behavior the page promises.
 
 ### Requirement 3: Catch and repair a wrong interpretation
 
+**User Story:** As an author, I want an independent reviewer to try the built page against the source so I can catch errors my tests miss.
+
 #### Acceptance Criteria
 
-1. A fresh reviewer first receives the image, goal and built page. They record what they see before reading the builder’s checks. They can flag an overlooked landmark as well as a wrong one.
-2. If the page differs from an agreed reading, reproduce the mismatch, repair the file responsible, rebuild and rerun all checks. If either reviewer reading contradicts the expected result, preserve both readings with their source locations and ask the author to resolve it.
-3. Finish when every source check passes and the reviewer agrees on the same build. Report the HTML path, assumptions, and build, model, browser and review results separately. Identify anything that did not run.
-4. Provide the procedure in the authoring guide and as a saved Kiro workflow. Bound retries, support resuming an existing project, and run the affected app’s model test on save.
+1. WHEN review starts, a fresh reviewer SHALL receive the image, goal and exact built HTML. They SHALL record their first observation, including any overlooked landmark, before seeing the builder’s checks.
+2. WHEN the page differs from an agreed expectation, the author SHALL reproduce the mismatch at the same pose or step, fix the responsible file, rebuild and repeat the checks and review. IF either reviewer reading conflicts with the expected result, the authoring process SHALL preserve the differing readings with their source locations and ask the author to resolve the dispute.
+3. Verification SHALL pass only when all source checks pass and the reviewer agrees on the same HTML digest. The delivery report SHALL give the HTML path and assumptions, list build, model, browser and review results separately, and identify any checks that did not run.
+4. The authoring guide and saved Kiro workflow SHALL support new and resumed projects. Verification SHALL pause if a repair makes no change or the third attempt fails. Waiting for evidence or a source decision SHALL consume no attempt. The file-save hook SHALL run the affected app’s model tests and report the result and any failing test names.
 
 ### Requirement 4: Demonstrate that it helps
 
+**User Story:** As a maintainer, I want to see what the workflow catches and measure what it saves so I can evaluate it on a new figure.
+
 #### Acceptance Criteria
 
-1. Show one mistake a passing test missed, the reviewer’s observation, the repair and the result on the rebuilt page.
-2. On a held-out figure, record time to the first verified build, corrections and who caught each one. To claim the workflow speeds up authoring, compare runs with and without it. To claim viewer reuse saves tokens, compare total session tokens for the same task with and without the prebuilt viewer.
+1. The repair trial SHALL show an error a passing test missed, the reviewer’s observation, the repair and the result on the rebuilt page.
+2. For a figure outside the examples, the trial SHALL record the time to the first verified build, each correction and who caught it. A speed claim SHALL compare runs with and without the workflow. A token-savings claim SHALL compare total session tokens for the same task with and without the prebuilt viewer.

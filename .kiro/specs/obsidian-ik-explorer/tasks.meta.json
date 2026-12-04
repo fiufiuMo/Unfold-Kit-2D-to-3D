@@ -1,0 +1,46 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "4. Build and run the automated checks": [
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796358930193
+      },
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796358937817
+      },
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796359794861
+      }
+    ],
+    "5. Verify the standalone study against Figure 1": [
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796358930197
+      },
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796359796935
+      }
+    ],
+    "6. Verify the Chrome companion and session handoff": [
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796358930199
+      },
+      {
+        "executionId": "cbd484b2-7f9b-404c-aa12-bc39681f224f",
+        "chatSessionId": "sess_a4dd1711-34f8-43e2-96e8-dfd55c86da14",
+        "timestamp": 1796359797399
+      }
+    ]
+  }
+}

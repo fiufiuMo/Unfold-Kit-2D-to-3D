@@ -4,3 +4,7 @@ dist/
 **/test/artifacts/
 output/
 .playwright-mcp/
+
+# Local dovetail trial
+/.kiro/specs/dovetail-joint/
+/apps/Dovetail-Joint-Explorer/

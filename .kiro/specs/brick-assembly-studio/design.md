@@ -2,7 +2,9 @@
 
 ## Overview
 
-Page 3 provides a simple check a reader can make by eye. The arrow leads from the witch’s hat to the stud on her head. Pause the model after placement and orbit behind it. A hat that floats above the stud or sits on the skeleton is wrong, even if playback ended at the correct step. [Original booklet, page 3](https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6123835.pdf#page=3)
+Brick Assembly Studio is an interactive 3D assembly guide for LEGO *Trick or Treat* (set 40122), built with Unfold Kit. It lets builders pick a piece, replay its placement, and turn the model to see how it attaches to the parts already assembled. With the original booklet added, builders can follow the printed steps alongside the model. On page 3, for example, they can see how the witch’s hat lines up with the stud on her head. [Original booklet, page 3](https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6123835.pdf#page=3) · [Demo and booklet setup](../../../apps/Brick-Assembly-Studio/COMPANION_GAPS.md)
+
+I chose LEGO to demonstrate how interactive 3D guides improve on flat 2D manuals because brick building shares the exact spatial challenges of assembling furniture, machinery, or large, complex sets. Although Trick or Treat is a compact set, it highlights how rotating the model, isolating parts, and replaying connections in 3D solves the same orientation and alignment headaches found in much bigger, real-world builds.
 
 ## Architecture
 

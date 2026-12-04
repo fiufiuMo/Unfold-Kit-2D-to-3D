@@ -1,0 +1,138 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Explain when to use the starter, a picture recipe or the shared helpers. Use the two demo specs to show what a reader can investigate. [Requirement 1.1](requirements.md#requirement-1-reuse-the-viewer)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244662
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796353360555
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796353457062
+      }
+    ],
+    "1.2 Document how to turn a source landmark into a check, compare the built page with the figure and verify a repair. [Requirements 2.1–2.3](requirements.md#requirement-2-build-from-the-figure) · [Requirements 3.1–3.4](requirements.md#requirement-3-catch-and-repair-a-wrong-interpretation) · [Authoring guide](../../../unfold-kit/AUTHORING.md)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244736
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796353461678
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796353590110
+      }
+    ],
+    "4.1 In a disposable IK Explorer copy, swap the A and B elbow mappings. Confirm that a reach-only check still passes. Have a fresh reviewer compare the elbow bends with Figure 1 and record the mismatch against that HTML digest. [Requirement 3.1](requirements.md#requirement-3-catch-and-repair-a-wrong-interpretation) · [Requirement 4.1](requirements.md#requirement-4-demonstrate-that-it-helps)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244778
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796353595218
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796354854645
+      }
+    ],
+    "4.2 Add the bend check, restore the mapping and rebuild. Rerun the checks and review the same target. Keep the before and after results with their HTML paths and digests. [Requirements 3.2–3.3](requirements.md#requirement-3-catch-and-repair-a-wrong-interpretation) · [Repair trial](design.md#2-source-review-and-repair-trial)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244801
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796354859097
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796356678543
+      }
+    ],
+    "4.3 From a clean checkout, run `npm ci`, `npm run build:template` and `npm test`. Open both demo pages from disk with networking disabled. Check that IK Explorer’s two elbow poses reach the same target and that Brick Assembly Studio’s **Show placement** seats the selected piece. Repeat the repair trial and clean-checkout checks when setup, guidance or the shared viewer changes. [Requirements 1.2–1.3](requirements.md#requirement-1-reuse-the-viewer) · [Demo entry points](../../../README.md#1-try-the-two-demos)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244835
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796356684011
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796357685416
+      }
+    ],
+    "5.1 Build and verify an experience from a figure outside the examples. Record time to the first verified build, each correction and who caught it. [Requirement 4.2](requirements.md#requirement-4-demonstrate-that-it-helps)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244863
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796358023381
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796364506281
+      }
+    ],
+    "5.2 For any speed claim, compare runs with and without the workflow. For any token-savings claim, compare total session tokens on the same task with and without the prebuilt viewer. [Requirement 4.2](requirements.md#requirement-4-demonstrate-that-it-helps)": [
+      {
+        "executionId": "9711d9c2-5474-4f29-aabf-b7eb0889c582",
+        "chatSessionId": "sess_fbfca884-dadc-4644-829c-9c7a0f0c588d",
+        "timestamp": 1796353244895
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796364510895
+      },
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796365060379
+      }
+    ],
+    "4. Reproduce the IK repair and verify both demos": [
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796357685444
+      }
+    ],
+    "5. Measure authoring on a new figure": [
+      {
+        "executionId": "0df5441f-b746-4199-823d-360daf0e9ae8",
+        "chatSessionId": "sess_bfec3f09-1dae-4d82-94c3-05d4ce0fad14",
+        "timestamp": 1796365060401
+      }
+    ]
+  }
+}
