@@ -22,7 +22,11 @@ An interactive textbook companion that students can open beside the original fig
 
 ### 2. Brick Assembly Studio (Interactive Assembly Guide)
 
-Brick Assembly Studio grew out of trying to tell similar pieces apart and figure out how they fit from a drawing. In the LEGO *Trick or Treat* demo, builders can replay a placement and turn the model to see how a purple plate attaches to the front-facing stud on a pillar.
+| Explore the complete model | Read &amp; Build alongside the booklet |
+| --- | --- |
+| <img src="docs/images/brick-assembly-studio-explore.png" height="220" alt="Explore mode showing the assembled LEGO Trick or Treat model and its labeled sections"> | <img src="docs/images/brick-assembly-studio-read-and-build.png" height="220" alt="Read and Build mode showing a selected pumpkin in House step 18 and its placement on the 3D model"> |
+
+An interactive 3D assembly guide for LEGO Trick or Treat. In Explore, builders can pick a piece, replay its placement, and rotate the model to see which way it faces and how it attaches. With the original booklet included in the build, they can switch to Read & Build to follow the printed steps beside the model. Built with 2D-to-3D reconstruction, it previews a clearer, more engaging way to experience step-by-step installation and assembly guides.
 
 **[Try the demo](#brick-assembly-studio)** · [Read the design](.kiro/specs/brick-assembly-studio/design.md#overview)
 
