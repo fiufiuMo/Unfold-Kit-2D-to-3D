@@ -50,7 +50,14 @@ Run these commands from the repository root.
 
 #### IK Explorer 🎯
 
-1. **While reading the textbook.** Run `npm run build --workspace=obsidian-ik-explorer`. In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `apps/Obsidian-IK-Explorer/dist/extension/`. Then click Figure 1 in the chapter to open the demo beside the original drawing. [Open the textbook](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK)
+1. **While reading the textbook.**
+
+   1. **Build the app.** Run `npm run build --workspace=obsidian-ik-explorer` from the repository root.
+   2. **Load the Chrome extension.** Open `chrome://extensions`, turn on **Developer mode**, and click **Load unpacked**. Select the `apps/Obsidian-IK-Explorer/dist/extension/` folder.
+   3. **Open the textbook in Chrome.** [Open the textbook](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK)
+
+      Click the **Figure 1 image** to open IK Explorer in the side panel beside the drawing.
+
 2. **On a local server.** With Python 3 installed, run `npm run dev:ik` to build and serve the explorer. [Open the local viewer](http://127.0.0.1:5186/)
 3. **Offline.** Run `npm run build --workspace=obsidian-ik-explorer`, then open `apps/Obsidian-IK-Explorer/dist/index.html` in your browser.
 
