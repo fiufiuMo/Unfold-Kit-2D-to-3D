@@ -10,9 +10,11 @@ It provides reusable viewer code to save tokens on setup and a review workflow t
 
 ### 1. Obsidian IK Explorer (Textbook Companion)
 
-Changing a value in my professor’s textbook and seeing the result helped me understand concepts faster. I wanted to bring that experience to a figure on inverse kinematics from Kris Hauser’s *Robotic Systems*. In inverse kinematics, you start with a target and work out how the robot arm needs to bend to reach it.
+| Standalone 3D page | Chrome extension beside the textbook |
+| --- | --- |
+| <img src="docs/images/ik-explorer-standalone.png" height="220" alt="Obsidian IK Explorer showing the robot arm, target controls, and 2D schematic"> | <img src="docs/images/ik-explorer-chrome-extension.png" height="220" alt="Figure 1 in the textbook next to the 3D robot arm in the Chrome side panel"> |
 
-Students can move the target and compare two different elbow bends that put the tip in the same spot. They can rotate the arm in 3D to see that both joints move in the same plane, then move the target farther to see the two poses meet at full extension and find where the arm runs out of reach.
+An interactive textbook companion that students can open beside the original figure with the Chrome extension or use on its own as an offline 3D page. In Obsidian IK Explorer, students can explore Inverse Kinematics hands-on—moving a target point in 3D space to see how a connected arm bends and adjusts to reach it.
 
 **[Try the demo](#ik-explorer)** · [Read the design](.kiro/specs/obsidian-ik-explorer/design.md#overview)
 
