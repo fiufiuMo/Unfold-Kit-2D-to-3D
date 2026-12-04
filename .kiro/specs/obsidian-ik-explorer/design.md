@@ -2,7 +2,7 @@
 
 ## Overview
 
-Obsidian IK Explorer is an interactive study of a two-joint robot arm built with Unfold Kit. It takes a target position and uses inverse kinematics to work out the shoulder and elbow angles that put the tip there. Figure 1 shows two ways to reach the same point. The explorer lets students move the target and compare those poses in a 2D schematic or from different angles in 3D. [Figure 1 in Kris Hauser’s *Robotic Systems*](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK)
+For the Obsidian IK Explorer demo, I chose a textbook diagram of Inverse Kinematics, which explains the mathematical process of working backward from a goal to figure out how a body or robot needs to move to get there. [Figure 1 in Kris Hauser’s *Robotic Systems*](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#fig:2RIK). Inverse Kinematics is an ideal example for this use case because it is fundamentally about spatial relationships, physical constraints, and trade-offs that are difficult to grasp from formulas and static 2D drawings alone. Transforming this diagram into an interactive 3D exploration lets users manipulate the target in real time, immediately building intuition for reach boundaries, joint limits, and multiple valid solutions.
 
 The idea came from the interactive graphs in my professor’s textbook. Changing a value and watching the result update immediately helped me grasp concepts faster. However, most textbooks only have static 2D graphs complementing the text. I often needs to look up many videos to see the more visual intuitions.  That inspired this use case: turning static 2D figures into interactive 3D explorations so students can inspect concepts from any angle.
 

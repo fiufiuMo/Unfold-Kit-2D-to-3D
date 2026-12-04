@@ -8,8 +8,21 @@ It provides reusable viewer code to save tokens on setup and a review workflow t
 
 ## Demonstration Applications Built with Unfold Kit
 
-- **Obsidian IK Explorer** grew out of the interactive graphs in my professor’s textbook. Changing a value and seeing what happened helped me understand the concept. Here, students can move a target, compare two ways a robot arm bends to reach it, and rotate the view to see how the joints move. [IK Explorer design](.kiro/specs/obsidian-ik-explorer/design.md#overview)
-- **Brick Assembly Studio** grew out of trying to tell similar pieces apart and figure out how they fit from a drawing. In the LEGO *Trick or Treat* demo, builders can replay a placement and turn the model to see how a purple plate attaches to the front-facing stud on a pillar. [Brick Assembly Studio design](.kiro/specs/brick-assembly-studio/design.md#overview)
+### 1. Obsidian IK Explorer (Textbook Companion)
+
+Changing a value in my professor’s textbook and seeing the result helped me understand concepts faster. I wanted to bring that experience to a figure on inverse kinematics from Kris Hauser’s *Robotic Systems*. In inverse kinematics, you start with a target and work out how the robot arm needs to bend to reach it.
+
+Students can move the target and compare two different elbow bends that put the tip in the same spot. They can rotate the arm in 3D to see that both joints move in the same plane, then move the target farther to see the two poses meet at full extension and find where the arm runs out of reach.
+
+**[Try the demo](#ik-explorer)** · [Read the design](.kiro/specs/obsidian-ik-explorer/design.md#overview)
+
+---
+
+### 2. Brick Assembly Studio (Interactive Assembly Guide)
+
+Brick Assembly Studio grew out of trying to tell similar pieces apart and figure out how they fit from a drawing. In the LEGO *Trick or Treat* demo, builders can replay a placement and turn the model to see how a purple plate attaches to the front-facing stud on a pillar.
+
+**[Try the demo](#brick-assembly-studio)** · [Read the design](.kiro/specs/brick-assembly-studio/design.md#overview)
 
 Both demos reuse the kit’s rendering, camera controls, part selection and offline HTML packaging. To build your own, start with one thing someone should be able to do. Have a fresh reviewer try it in the built page and compare what happens with the source image. If something is off, fix it, rebuild and check the same interaction again. [Authoring workflow](unfold-kit/AUTHORING.md)
 
