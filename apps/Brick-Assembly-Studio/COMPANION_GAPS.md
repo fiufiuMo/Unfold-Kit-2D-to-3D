@@ -18,4 +18,4 @@ Pages 3–25 have authored placement sequences. Subassemblies such as the door a
 
 When several pieces look alike, assign an ID to each *instance*. Use that ID for the region on the page, its placement in the sequence and its mesh. A reader can then follow the same piece through an occluded connection. Brick’s source map and page plans show how this works in a larger app. [Manual map](src/manual-map.js) · [Page plans](src/page-assembly.js) · [Create your own app](../../unfold-kit/starter/README.md)
 
-The original companion assessment records earlier designs and the feedback that led to the page-by-page walkthrough. [Design history](https://github.com/fiufiuMo/Kiroween_2026/blob/611de422509866d6f782aadf4e3448d863f15733/apps/Brick-Assembly-Studio/COMPANION_GAPS.md)
+The original companion assessment records earlier designs and the feedback that led to the page-by-page walkthrough. [Design history](https://github.com/fiufiuMo/Unfold-Kit-2D-to-3D/blob/611de422509866d6f782aadf4e3448d863f15733/apps/Brick-Assembly-Studio/COMPANION_GAPS.md)

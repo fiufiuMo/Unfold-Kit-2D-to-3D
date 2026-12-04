@@ -37,8 +37,8 @@ An interactive 3D assembly guide for LEGO Trick or Treat. In Explore, builders c
 Install Node.js 22.13 or newer, then clone the repository and install its dependencies. [Download Node.js](https://nodejs.org/en/download)
 
 ```sh
-git clone https://github.com/fiufiuMo/Kiroween_2026.git
-cd Kiroween_2026
+git clone https://github.com/fiufiuMo/Unfold-Kit-2D-to-3D.git
+cd Unfold-Kit-2D-to-3D
 npm ci
 ```
 
