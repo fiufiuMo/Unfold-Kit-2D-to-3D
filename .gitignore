@@ -8,3 +8,4 @@ dist/
 # Local dovetail trial app. Its spec is archived under output/held-out-trial/.
 /apps/Dovetail-Joint-Explorer/
 devpost writeup.md
+devpost demo script.md
