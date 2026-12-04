@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {mkdir,readFile} from 'node:fs/promises';
+const url=process.env.UNFOLD_DEMO_URL || pathToFileURL(resolve('dist/index.html')).href;
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
  await mkdir('test/artifacts',{recursive:true});
@@ -44,7 +45,7 @@ try{
  async function jumpPage(n){await page.locator('#pdf-page-number').fill(String(n));await page.locator('#pdf-page-number').press('Enter');await page.locator(`#pdf-page[data-page="${n}"][aria-busy=false]`).waitFor();}
  async function finishPage(){if(await page.locator('#page-step').isVisible())await page.locator('#page-step').selectOption(await page.locator('#page-step option').last().getAttribute('value'));await page.waitForTimeout(80);}
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(pathToFileURL(resolve('dist/index.html')).href);await page.locator('#stage[data-ready=true]').waitFor();await pdfReady();
+ await page.goto(url);await page.locator('#stage[data-ready=true]').waitFor();await pdfReady();
  assert.equal(await page.locator('#failure').isVisible(),false);
  assert.equal(await page.locator('#source, input[type=file]').count(),0,'The bundled booklet needs no duplicate manual button or file picker');
  assert.equal(await page.locator('#help-inspector').count(),0,'The lower question/feedback panel is removed');
@@ -406,6 +407,7 @@ try{
  await page.screenshot({path:'test/artifacts/page-hand.png',fullPage:true});
  await page.locator('#stage').press('Escape');assert.equal(await page.locator('#stage').getAttribute('data-page-selected'),'');
  await jumpPage(20);await page.reload();await pdfReady();
+ assert.equal(await page.locator('#help-start').getAttribute('aria-pressed'),'true','Reload returns to Read & Build');
  assert.equal(await page.locator('#pdf-page-number').inputValue(),'20');assert.equal(await page.locator('#stage').getAttribute('data-page-playing'),'false','Reload keeps the page without unexpected autoplay');
  await jumpPage(18);await finishPage();
  const sourceBox=await page.locator('#pdf-canvas').boundingBox(),sceneBox=await page.locator('#stage').boundingBox();
@@ -476,6 +478,17 @@ try{
  await page.locator('#timeline').fill('0');await page.waitForTimeout(50);assert.equal(await page.locator('#stage').getAttribute('data-visible-parts'),'0');
  await page.locator('#next').click();await page.waitForTimeout(50);assert.equal(await page.locator('#stage').getAttribute('data-visible-parts'),'1');
  await page.locator('#show-whole').click();await page.waitForTimeout(700);assert.equal(await page.locator('#stage').getAttribute('data-scope'),'all');assert.equal(await page.locator('#stage').getAttribute('data-visible-parts'),String(total));
+ const previousSize=page.viewportSize();
+ for(const width of [1024,1440]){
+  await page.setViewportSize({width,height:720});
+  assert.ok(await page.locator('.inspector').evaluate(panel=>{
+   const button=document.getElementById('start-build').getBoundingClientRect();
+   return panel.scrollHeight<=panel.clientHeight+1 && panel.scrollTop===0 && button.height>0 && button.bottom<=Math.min(innerHeight,panel.getBoundingClientRect().bottom);
+  }), 'The entire Explore overview and whole-build action fit without scrolling');
+ }
+ await page.setViewportSize(previousSize);
+ assert.equal(await page.locator('#overview-actions button').count(),1);
+ assert.equal(await page.getByRole('button',{name:/Watch House step 18/i}).count(),0);
  await page.locator('#door').click();assert.equal(await page.locator('#door').getAttribute('aria-pressed'),'true');
  await page.locator('#start-build').click();await page.waitForTimeout(450);await page.keyboard.press('Space');
  assert.equal(await page.locator('#build-speed').inputValue(),'4');
@@ -494,7 +507,14 @@ try{
  assert.equal(await page.locator('#play').getAttribute('aria-label'),'Play build','Explorer Space pauses while the timeline retains focus');
  assert.ok(Number(await page.locator('#timeline').inputValue())>explorerSought);
  await page.locator('[data-stage="8"]').click();assert.match(await page.locator('#step-title').innerText(),/roof/i);
- await page.locator('#about').click();assert.equal(await page.locator('#source-dialog').isVisible(),true);assert.match(await page.locator('#pdf-link').getAttribute('href'),/6123835.pdf#page=/);await page.keyboard.press('Escape');
+ for(const button of ['open-page','about']){
+  await page.locator('#'+button).click();
+  assert.equal(await page.locator('#source-dialog').isVisible(),true);
+  assert.equal(await page.locator('#source-dialog iframe, #source-dialog embed, #source-dialog object').count(),0);
+  assert.match(await page.locator('#pdf-link').getAttribute('href'),/6123835.pdf#page=/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#help-exit').getAttribute('aria-pressed'),'true');
+ }
  await page.locator('#help-exit').click();await page.locator('#labels').click();await page.waitForTimeout(750);
  const box=await page.locator('#stage').boundingBox();let picked=false;
  for(const [fx,fy] of [[.53,.52],[.58,.52],[.5,.6],[.5,.45],[.6,.6]]){await page.mouse.click(box.x+box.width*fx,box.y+box.height*fy);if(await page.locator('#selected-piece').isVisible()){picked=true;break;}}
@@ -503,11 +523,15 @@ try{
  await page.locator('#help-exit').click();await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(700);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'test/artifacts/desktop-1280.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(700);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'test/artifacts/mobile.png',fullPage:true});
  await page.locator('[data-section=tree]').click();assert.equal(await page.locator('#detail-title').innerText(),'Tree & bat');
- await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await pdfReady();await page.locator('#help-exit').click();await page.locator('[data-section=ground]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#detail-title').innerText(),'Base & porch');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await page.locator('body[aria-busy=false]').waitFor();
+ assert.equal(await page.locator('#help-exit').getAttribute('aria-pressed'),'true','Reload returns to Explore');
+ assert.equal(await page.locator('#help-manual-panel').isVisible(),false);
+ assert.equal(await page.locator('#view-caption').innerText(),'The complete scene');
+ await page.locator('[data-section=ground]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#detail-title').innerText(),'Base & porch');
  assert.deepEqual(errors,[]);console.log('PASS: retained explorer camera, gestures, picking, section/whole replay, isolation and door behavior.');
  const unavailable=await browser.newPage();
  await unavailable.addInitScript(()=>{for(const name of ['localStorage','sessionStorage'])Object.defineProperty(window,name,{get(){throw new DOMException('Storage unavailable','SecurityError');}});});
- await unavailable.goto(pathToFileURL(resolve('dist/index.html')).href);await unavailable.locator('#stage[data-ready=true]').waitFor();await unavailable.locator('#pdf-page[data-ready=true]').waitFor();
+ await unavailable.goto(url);await unavailable.locator('#stage[data-ready=true]').waitFor();await unavailable.locator('#pdf-page[data-ready=true]').waitFor();
  await unavailable.locator('#reading-tools summary').click();
  assert.match(await unavailable.locator('#save-status').innerText(),/tab only/);
  await unavailable.locator('#help-page').selectOption('1');
@@ -519,7 +543,7 @@ try{
  assert.equal(await unavailable.locator('#page-progress').inputValue(),'133');await unavailable.close();
  const fallback=await browser.newPage();
  await fallback.addInitScript(()=>{const getContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.startsWith('webgl')?null:getContext.call(this,type,...args);};});
- await fallback.goto(pathToFileURL(resolve('dist/index.html')).href);await fallback.locator('#failure').waitFor();await fallback.locator('#pdf-page[data-ready=true]').waitFor();
+ await fallback.goto(url);await fallback.locator('#failure').waitFor();await fallback.locator('#pdf-page[data-ready=true]').waitFor();
  await fallback.getByRole('button',{name:'Broom hand',exact:true}).click();assert.match(await fallback.locator('#page-piece-note').innerText(),/wrist peg/);
  await fallback.locator('#piece-details').click();assert.match(await fallback.locator('#piece-preview').innerText(),/unavailable/);assert.ok(await fallback.locator('#piece-uses button').count()>0);
  assert.equal(await fallback.locator('#help-source-link').isVisible(),true);await fallback.close();
@@ -527,7 +551,6 @@ try{
   const missing=await browser.newPage();
   await missing.route('http://127.0.0.1/manual-fallback.html',route=>route.fulfill({contentType:'text/html',body:html.replace(/(<script id="manual-pdf"[^>]*>)[\s\S]*?(<\/script>)/,`$1${embedded}$2`)}));
   await missing.goto('http://127.0.0.1/manual-fallback.html');await missing.locator('#stage[data-ready=true]').waitFor({state:'attached'});
-  await missing.locator('#reading-tools summary').click();
   if(embedded)await missing.locator('#help-source-status').filter({hasText:'could not be opened'}).waitFor();
   assert.equal(await missing.locator('#manual-empty').isVisible(),true);
   assert.match(await missing.locator('#help-source-link').getAttribute('href'),/6123835.pdf$/);

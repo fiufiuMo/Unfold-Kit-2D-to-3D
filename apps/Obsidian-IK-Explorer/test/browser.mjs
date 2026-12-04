@@ -104,7 +104,7 @@ async function assertCompactFraming(surface){
 }
 await mkdir('test/artifacts',{recursive:true});
 const errors=[],browser=await chromium.launch({channel:'chrome',headless:true});
-const url=pathToFileURL(resolve('dist/index.html')).href;
+const url=process.env.UNFOLD_DEMO_URL || pathToFileURL(resolve('dist/index.html')).href;
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
  page.on('pageerror',e=>errors.push(e.message));

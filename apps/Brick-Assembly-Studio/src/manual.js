@@ -1,6 +1,8 @@
 import {getDocument,GlobalWorkerOptions} from 'pdfjs-dist';
 import {MANUAL_SHA256,manualRegions} from './manual-map.js';
 
+const maxPdfBytes=25*1024*1024;
+
 export function createManualReader({page=3,onPage,onRegion}){
  const $=id=>document.getElementById(id),decode=text=>Uint8Array.from(atob(text.trim()),c=>c.charCodeAt(0));
  const workerUrl=URL.createObjectURL(new Blob([decode($('pdf-worker').textContent)],{type:'text/javascript'}));
@@ -67,7 +69,7 @@ export function createManualReader({page=3,onPage,onRegion}){
  async function load(bytes,name){
   const version=++loadVersion;let task;
   try{
-   if(!(bytes instanceof Uint8Array)||bytes.length>25*1024*1024||new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')throw new Error('Invalid embedded PDF.');
+   if(!(bytes instanceof Uint8Array)||bytes.length>maxPdfBytes||new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')throw new Error('Invalid PDF.');
    $('help-source-status').textContent=`Opening ${name}…`;
    const digest=crypto.subtle?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join(''):'';
    if(version!==loadVersion||disposed)return;
@@ -88,7 +90,7 @@ export function createManualReader({page=3,onPage,onRegion}){
   }catch(error){
    if(version!==loadVersion||disposed)return;
    if(task&&task!==documentPdf?.loadingTask)await task.destroy().catch(()=>{});
-   loading=null;
+   loading=null;$('manual-empty').hidden=false;
    $('help-source-status').textContent='The booklet could not be opened. Use the original PDF link to keep reading.';
   }
  }
@@ -102,7 +104,7 @@ export function createManualReader({page=3,onPage,onRegion}){
   get ready(){return !!documentPdf;},get matched(){return matched;},get page(){return pageNumber;},goTo,
   select(value){selection=value;highlight();},
   focusStep(step){const column=pageNumber>=22&&pageNumber<=25&&Number.isInteger(step)?(step-1)%2:null;if(column!==stepColumn){stepColumn=column;render();}},
-  openEmbedded(){const text=$('manual-pdf').textContent.trim();if(text)return load(decode(text),'Trick or Treat manual');},
+  openEmbedded(){const text=$('manual-pdf').textContent.trim();return load(decode(text),'Trick or Treat manual');},
   dispose(){disposed=true;++loadVersion;++renderVersion;clearTimeout(resizeTimer);observer.disconnect();renderTask?.cancel();loading?.destroy();documentPdf?.loadingTask.destroy();URL.revokeObjectURL(workerUrl);}
  };
 }

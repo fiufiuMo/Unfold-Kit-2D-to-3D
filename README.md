@@ -26,7 +26,7 @@ An interactive textbook companion that students can open beside the original fig
 | --- | --- |
 | <img src="docs/images/brick-assembly-studio-explore.gif" height="220" alt="Explore mode replaying the base and porch assembly"> | <img src="docs/images/brick-assembly-studio-read-and-build.gif" height="220" alt="Read and Build mode showing the printed instructions beside the animated 3D house assembly"> |
 
-An interactive 3D assembly guide for LEGO Trick or Treat. In Explore, builders can pick a piece, replay its placement, and rotate the model to see which way it faces and how it attaches. With the original booklet included in the build, they can switch to Read & Build to follow the printed steps beside the model. Built with 2D-to-3D reconstruction, it previews a clearer, more engaging way to experience step-by-step installation and assembly guides.
+An interactive 3D assembly guide for LEGO Trick or Treat. In Explore, builders can pick a piece, replay its placement, and rotate the model to see which way it faces and how it attaches. In Read & Build, they can follow the printed steps beside the model. Built with 2D-to-3D reconstruction, it previews a clearer, more engaging way to experience step-by-step installation and assembly guides.
 
 **[Try the demo](#brick-assembly-studio-)** · [Read the design](.kiro/specs/brick-assembly-studio/design.md#overview)
 
@@ -69,7 +69,7 @@ Now move the target farther away. At full reach, both poses become one straight 
 
 #### Brick Assembly Studio 🦇
 
-1. **With the original booklet.** Follow the booklet setup to include the PDF in the build, then choose **Read & Build** to follow the printed steps beside the 3D model. [Booklet setup](apps/Brick-Assembly-Studio/COMPANION_GAPS.md)
+1. **With the original booklet.** Open the app in **Read & Build** to follow the included booklet beside the 3D model. [Booklet setup](apps/Brick-Assembly-Studio/COMPANION_GAPS.md)
 2. **On a local server.** With Python 3 installed, run `npm run dev:bricks` to build and serve the studio. [Open the local viewer](http://127.0.0.1:5192/)
 3. **Offline.** Run `npm run build --workspace=brick-assembly-studio`, then open `apps/Brick-Assembly-Studio/dist/index.html` in your browser.
 

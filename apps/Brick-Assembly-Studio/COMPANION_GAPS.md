@@ -8,11 +8,9 @@ Choose **Explore** in the top bar, click a visible brick and select **Show place
 
 ## Follow the original booklet
 
-1. Download the original set 40122 booklet. Create the `reference` folder inside `apps/Brick-Assembly-Studio` and save the file as `reference/6123835.pdf` there. The builder checks the revision because the printed regions must line up with the authored steps. [Original LEGO PDF](https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6123835.pdf)
-2. From the repository root, run `npm run build -w brick-assembly-studio` and reopen the built file or refresh the running viewer.
-3. Choose **Read & Build**. Enter **3** in the **Page** field to see the figures being assembled, then choose a part from the step’s tray. Compare its orientation in the drawing with its placement in the scene. Move to the next page to follow the build.
+The build checks and embeds the included Set 40122 booklet. Open **Read & Build** to follow it offline. Enter **3** in the **Page** field to see the figures being assembled, then choose a part from the step’s tray. Compare its orientation in the drawing with its placement in the scene. Move to the next page to follow the build.
 
-Pages 3–25 have authored placement sequences. Subassemblies such as the door are built before they join the house. Page 27 is the printed inventory. Without the local booklet, **Original PDF** opens the source separately and **Explore** provides the model. The printed instructions retain their own asset terms. [Credits](../../NOTICE.md)
+Pages 3–25 have authored placement sequences. Subassemblies such as the door are built before they join the house. Page 27 is the printed inventory. **Original PDF** opens the publisher’s copy in a separate tab. The printed instructions retain their own asset terms. [Credits](../../NOTICE.md)
 
 ## Reuse this pattern for a new drawing
 

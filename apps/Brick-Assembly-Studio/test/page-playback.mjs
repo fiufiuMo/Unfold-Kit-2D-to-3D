@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
  const page=await browser.newPage();
- await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+ await page.goto(process.env.UNFOLD_DEMO_URL || pathToFileURL(resolve('dist/index.html')).href);
  await page.locator('#stage[data-ready=true][data-manual-page="3"]').waitFor();
  await page.locator('#pdf-page[data-ready=true][aria-busy=false]').waitFor();
  await page.locator('#page-speed').selectOption('8');

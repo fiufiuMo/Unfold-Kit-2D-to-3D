@@ -5,7 +5,7 @@ Help someone run the two reference apps or build an interactive 3D experience fr
 ## Guide a reader
 
 - **Obsidian IK Explorer** demonstrates Figure 1 of the inverse kinematics chapter. Check that Solution A and Solution B reach the same target and that the Chrome pop-out preserves the pose. Figure 2 is an internal starter-kit experiment.
-- **Brick Assembly Studio** demonstrates where a selected piece fits. Test **Explore → Show placement** with a clean checkout. The original booklet is optional and enables the linked printed steps. [Booklet setup](apps/Brick-Assembly-Studio/COMPANION_GAPS.md)
+- **Brick Assembly Studio** demonstrates where a selected piece fits. Test **Explore → Show placement** with a clean checkout. The build includes the original booklet for linked printed steps. [Booklet setup](apps/Brick-Assembly-Studio/COMPANION_GAPS.md)
 
 ## Guide an author
 
