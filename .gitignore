@@ -2,9 +2,8 @@
 node_modules/
 dist/
 **/test/artifacts/
-output/
-.playwright-mcp/
+/output/
+/.playwright-mcp/
 
-# Local dovetail trial
-/.kiro/specs/dovetail-joint/
+# Local dovetail trial app. Its spec is archived under output/held-out-trial/.
 /apps/Dovetail-Joint-Explorer/
