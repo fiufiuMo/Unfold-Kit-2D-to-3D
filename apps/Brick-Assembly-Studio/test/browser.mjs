@@ -42,6 +42,12 @@ try{
  console.log('PASS: initial load and refresh hide the unfinished explorer until the reading workspace is ready.');
  const page=await browser.newPage({viewport:{width:1560,height:1000},deviceScaleFactor:1});
  const pdfReady=()=>page.locator('#pdf-page[data-ready=true][aria-busy=false]').waitFor();
+ async function clickPrintedPiece(x,y,id){
+  const paper=await page.locator('#pdf-page').boundingBox();
+  await page.mouse.click(paper.x+x/1000*paper.width,paper.y+y/631*paper.height);
+  assert.equal(await page.locator('#page-piece').inputValue(),`part-${id}`,`Printed piece at ${x}, ${y}`);
+  assert.ok(await page.locator(`.step-piece-group:visible [data-piece-ids~="part-${id}"][aria-pressed=true]`).isVisible());
+ }
  async function jumpPage(n){await page.locator('#pdf-page-number').fill(String(n));await page.locator('#pdf-page-number').press('Enter');await page.locator(`#pdf-page[data-page="${n}"][aria-busy=false]`).waitFor();}
  async function finishPage(){if(await page.locator('#page-step').isVisible())await page.locator('#page-step').selectOption(await page.locator('#page-step option').last().getAttribute('value'));await page.waitForTimeout(80);}
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -306,6 +312,8 @@ try{
  assert.equal(await page.locator('#pdf-scroll').evaluate(el=>el.classList.contains('step-focused')),true,'Mobile focuses the authored tree column');
  await page.locator('#build-next').click();await pdfReady();assert.equal(await page.locator('#pdf-page').evaluate(el=>el.style.getPropertyValue('--step-column')),'1');assert.equal(await page.getByRole('button',{name:'Tree step 4',exact:true}).getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('.step-piece-group:not([hidden]) .piece-card').count(),1);
+ await page.locator('#pdf-scroll').scrollIntoViewIfNeeded();
+ await clickPrintedPiece(809,379,110);
  await page.locator('#build-next').click();await pdfReady();assert.equal(await page.locator('#pdf-page-number').inputValue(),'24');
  assert.equal(await page.getByRole('button',{name:'Tree step 5',exact:true}).getAttribute('aria-pressed'),'true');
  await page.locator('#build-previous').click();await pdfReady();assert.equal(await page.locator('#pdf-page-number').inputValue(),'23');
@@ -320,11 +328,26 @@ try{
  await jumpPage(17);await page.getByRole('button',{name:'House step 19',exact:true}).focus();await page.keyboard.press('Enter');
  assert.equal(await page.locator('#tray-empty').isVisible(),true);
  const counts=[133,133,13,2,6,13,22,31,41,8,51,55,62,70,75,3,78,84,89,94,102,3,8,14,18,133,133,133];
+ // Source landmarks in the 1000 × 631 booklet render, independent of the hotspot bounds.
+ const printedClicks={
+  4:[[166,77,1],[560,480,2]],5:[[183,70,3],[696,420,5]],6:[[214,66,9],[679,488,13]],
+  7:[[253,65,18],[749,457,22]],8:[[271,51,25],[859,422,47]],9:[[189,62,28],[796,461,37]],
+  10:[[205,56,44],[717,402,43]],11:[[680,62,50],[875,395,51]],12:[[211,63,53],[583,400,54]],
+  16:[[253,48,76],[647,487,78]],18:[[154,68,80],[628,345,84]],19:[[190,72,85],[873,312,87]],
+  20:[[711,63,91],[809,275,94]],21:[[932,50,100],[849,279,101]],22:[[207,231,103],[759,458,105]],
+  23:[[198,65,106],[814,377,110]],24:[[675,65,114],[252,409,111]],25:[[620,59,120],[296,379,118]],
+ };
  for(let n=1;n<=28;n++){
   await jumpPage(n);assert.equal(await page.locator('#stage').isVisible(),true,`Page ${n} keeps its model visible`);
   assert.ok(Number(await page.locator('#stage').getAttribute('data-visible-parts'))>0);
   await finishPage();assert.equal(Number(await page.locator('#stage').getAttribute('data-visible-parts')),counts[n-1],`Page ${n} matches its finished assembly`);
   if([3,5,10,11,16,17,18,21,22,23,25,27].includes(n)){await page.waitForTimeout(700);await page.screenshot({path:`test/artifacts/page-${n}.png`,fullPage:true});}
+  for(const [x,y,id] of printedClicks[n]||[])await clickPrintedPiece(x,y,id);
+  if(n===10){
+   await page.locator('#piece-details').click();
+   assert.match(await page.locator('#piece-use-summary').innerText(),/after Tombstone step 4/);
+   await page.keyboard.press('Escape');
+  }
  }
 
  await jumpPage(13);await page.locator('#page-progress').fill('0.5');

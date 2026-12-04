@@ -24,6 +24,10 @@ body[aria-busy=true] :is(.workspace-modes,.step-navigation,.workbench){visibilit
 #pdf-scroll{overflow:auto;background:#faf9fc;padding:16px;min-height:240px;flex:1;display:grid;align-items:center;scrollbar-width:thin;scrollbar-color:#c9c0d9 transparent}
 #pdf-page{position:relative;margin:auto;min-height:1px}#pdf-canvas canvas{display:block;width:100%;height:auto}#pdf-hotspots{position:absolute;inset:0;pointer-events:none}
 .manual-hotspot{position:absolute;pointer-events:auto;border:2px solid #553490a0;border-radius:4px;background:transparent;min-width:18px;min-height:18px}.manual-hotspot:hover,.manual-hotspot:focus-visible{background:#fff3;border-color:#48216f;box-shadow:0 0 0 3px #fff9;outline:none}.manual-hotspot[aria-pressed=true]{border-color:#4b196f;box-shadow:0 0 0 2px #fff}#pdf-page[aria-busy=true]{opacity:.6}
+.manual-hotspot.diagram-piece{min-width:0;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;pointer-events:none}
+.diagram-piece svg{display:block;width:100%;height:100%;overflow:visible}
+.diagram-piece polygon{pointer-events:all;fill:transparent;stroke:#553490a0;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.diagram-piece:is(:hover,:focus-visible,[aria-pressed=true]) polygon{fill:#b9a2ff40;stroke:#4b196f;stroke-width:2;filter:drop-shadow(0 0 1px white)}
 #manual-empty{background:#eaf2f9;padding:36px 24px;margin:16px;border-radius:6px}#manual-empty h3{font-size:21px}#manual-empty p{max-width:55ch;font-size:14px;line-height:1.7;margin-top:12px}
 .help-mode:not(.has-manual) :is(.reader-heading,#pdf-scroll,#reading-tools){display:none}#help-source-status{padding:0 16px}#help-source-status:empty{display:none}
 .reader-footer{display:flex;align-items:start;justify-content:space-between;gap:16px;padding:12px 16px 0;font-size:12px;line-height:1.5;border-top:1px solid var(--border)}.reader-footer a{white-space:nowrap;text-underline-offset:3px}.reader-footer p{color:var(--muted);margin-top:8px}
@@ -61,7 +65,7 @@ body:not(.keyboard-navigation) :is(button,a,select,summary):focus{outline:none}
 /* Desktop keeps playback in a permanent bottom row. */
 @media(min-width:901px){
  .help-mode{height:100dvh;padding:0;display:grid;grid-template-rows:56px 60px minmax(0,1fr);overflow:hidden;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#26262c;--muted:#777780;--border:#e6e6eb;--purple:#6f4cbd;color:var(--ink)}
- .help-mode button{font-weight:500}.help-mode button:not(:disabled):hover{filter:none;background-color:#f1f0f4}.help-mode button:active:not(:disabled){transform:none}
+ .help-mode button{font-weight:500}.help-mode button:not(:disabled,.manual-hotspot):hover{filter:none;background-color:#f1f0f4}.help-mode button:active:not(:disabled){transform:none}
  .help-mode .header{height:auto;width:100%;max-width:none;margin:0;padding:0 24px;border:0;border-bottom:1px solid var(--border);border-radius:0;gap:24px}
  .help-mode .brand{min-width:0;font-size:16px;letter-spacing:-.4px;font-weight:650;gap:8px}.help-mode .brand svg{width:22px;height:26px}
  .help-mode .set-heading{justify-content:flex-start;flex:1;border-left:1px solid var(--border);padding-left:24px}.help-mode .header h1{font-size:13px;font-weight:500;letter-spacing:0}.help-mode .header h1 span{color:var(--muted)}

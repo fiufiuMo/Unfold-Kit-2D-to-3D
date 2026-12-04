@@ -34,3 +34,4 @@
 3. IF the booklet is absent, THEN **Explore → Show placement** SHALL remain usable and the viewer SHALL offer an **Original PDF** link. Printed-step verification SHALL record the booklet revision that was used.
 4. IF a locally supplied booklet has a different revision, THEN the build SHALL reject it and identify the expected booklet. IF an embedded booklet or page cannot be opened, THEN the viewer SHALL show a message and direct the builder to **Original PDF**.
 5. IF WebGL 2 is unavailable, THEN the viewer SHALL explain why 3D cannot start, keep an available booklet readable and retain the **Original PDF** link.
+6. WHEN a builder clicks a printed parts-list entry on pages 4–16 or 18–25, THEN the right-hand tray SHALL select the matching piece in the printed step or substep. On page 4, the two drawn base plates SHALL select distinct instances of the same 4 × 8 plate.

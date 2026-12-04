@@ -29,6 +29,13 @@ export function createManualReader({page=3,onPage,onRegion}){
    const b=document.createElement('button');b.className='manual-hotspot';b.dataset.region=r.id;
    b.setAttribute('aria-label',`Explain ${r.label}`);b.title=r.label;
    const [x,y,w,h]=r.rect;Object.assign(b.style,{left:`${100*x}%`,top:`${100*y}%`,width:`${100*w}%`,height:`${100*h}%`});
+   if(r.outline){
+    b.classList.add('diagram-piece');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox',r.viewBox);svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+    const face=document.createElementNS(svg.namespaceURI,'polygon');face.setAttribute('points',r.outline);
+    svg.append(face);b.append(svg);
+   }
    b.onclick=()=>onRegion(r);$('pdf-hotspots').append(b);
   }
   highlight();if(focused)$('pdf-hotspots').querySelector(`[data-region="${focused}"]`)?.focus({preventScroll:true});
@@ -36,7 +43,8 @@ export function createManualReader({page=3,onPage,onRegion}){
  async function render(){
   if(!documentPdf||disposed)return;
   const version=++renderVersion,doc=documentPdf,n=pageNumber;
-  renderTask?.cancel();$('pdf-hotspots').hidden=true;$('pdf-page').setAttribute('aria-busy','true');
+  renderTask?.cancel();$('pdf-page').setAttribute('aria-busy','true');
+  if($('pdf-page').dataset.page!==String(n))$('pdf-hotspots').hidden=true;
   try{
    const pdfPage=await doc.getPage(n);if(version!==renderVersion)return;
    const focused=innerWidth<=900&&pageNumber>=22&&pageNumber<=25&&stepColumn!==null&&zoom===1;
@@ -56,9 +64,9 @@ export function createManualReader({page=3,onPage,onRegion}){
    await renderTask.promise;if(version!==renderVersion)return;
    $('pdf-page').style.width=`${width}px`;$('pdf-canvas').replaceChildren(canvas);
    $('pdf-page').dataset.page=n;$('pdf-page').dataset.ready='true';
-   overlays();$('pdf-hotspots').hidden=false;
+   if($('pdf-hotspots').hidden){overlays();$('pdf-hotspots').hidden=false;}
    $('pdf-render-status').textContent='';
-  }catch(error){if(version===renderVersion&&error.name!=='RenderingCancelledException'){$('pdf-page').dataset.ready='false';$('pdf-canvas').replaceChildren();$('pdf-render-status').textContent='This page could not be displayed. Open the original PDF in your browser to keep reading.';}}
+  }catch(error){if(version===renderVersion&&error.name!=='RenderingCancelledException'){$('pdf-hotspots').hidden=true;$('pdf-page').dataset.ready='false';$('pdf-canvas').replaceChildren();$('pdf-render-status').textContent='This page could not be displayed. Open the original PDF in your browser to keep reading.';}}
   finally{if(version===renderVersion)$('pdf-page').setAttribute('aria-busy','false');}
  }
  function goTo(next){
@@ -82,7 +90,7 @@ export function createManualReader({page=3,onPage,onRegion}){
    if(!Number.isInteger(doc.numPages)||doc.numPages<1||doc.numPages>1000)throw new Error('Invalid PDF page count.');
    ++renderVersion;renderTask?.cancel();if(documentPdf)await documentPdf.loadingTask.destroy();
    if(version!==loadVersion||disposed){await task.destroy();return;}
-   documentPdf=doc;loading=null;matched=digest===MANUAL_SHA256&&doc.numPages===28;
+   documentPdf=doc;loading=null;matched=digest===MANUAL_SHA256&&doc.numPages===28;$('pdf-hotspots').hidden=true;
    pageNumber=Math.min(pageNumber,doc.numPages);zoom=1;$('pdf-zoom').value='1';
    document.body.classList.add('has-manual');$('manual-empty').hidden=true;
    $('help-source-status').textContent=matched?`${name} · linked to Set 40122.`:`${name} · reading only. Interactive regions match the original Set 40122 booklet.`;
@@ -103,7 +111,13 @@ export function createManualReader({page=3,onPage,onRegion}){
  return {
   get ready(){return !!documentPdf;},get matched(){return matched;},get page(){return pageNumber;},goTo,
   select(value){selection=value;highlight();},
-  focusStep(step){const column=pageNumber>=22&&pageNumber<=25&&Number.isInteger(step)?(step-1)%2:null;if(column!==stepColumn){stepColumn=column;render();}},
+  focusStep(step){
+   const column=pageNumber>=22&&pageNumber<=25&&Number.isInteger(step)?(step-1)%2:null;
+   if(column===stepColumn)return;
+   const fitChanged=(column===null)!==(stepColumn===null);
+   stepColumn=column;$('pdf-page').style.setProperty('--step-column',column??0);
+   if(fitChanged&&innerWidth<=900&&zoom===1)render();
+  },
   openEmbedded(){const text=$('manual-pdf').textContent.trim();return load(decode(text),'Trick or Treat manual');},
   dispose(){disposed=true;++loadVersion;++renderVersion;clearTimeout(resizeTimer);observer.disconnect();renderTask?.cancel();loading?.destroy();documentPdf?.loadingTask.destroy();URL.revokeObjectURL(workerUrl);}
  };

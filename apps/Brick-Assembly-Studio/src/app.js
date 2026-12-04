@@ -327,7 +327,7 @@ $('page-back').onclick=()=>seekPage(Math.ceil(pageState.progress)-1);
 $('page-forward').onclick=()=>seekPage(Math.floor(pageState.progress)+1);
 $('page-progress').oninput=e=>seekPage(Number(e.target.value));
 $('page-step').onchange=e=>{seekPage(Number(e.target.value));returnToBooklet();};
-$('piece-details').onclick=()=>{const part=model.parts.find(p=>p.id===pageState.selected);if(part)tray.open(part.element,pageState.plan,pageState.progress);};
+$('piece-details').onclick=()=>{const part=model.parts.find(p=>p.id===pageState.selected);if(part)tray.open(part.element,activeStep());};
 $('page-piece').onchange=e=>{if(e.target.value)selectPagePiece(e.target.value);else{clearPageSelection();syncPage();returnToBooklet();}};
 $('help-page').onchange=e=>reader.goTo(Number(e.target.value));
 $('toggle-help').onclick=()=>{const collapsed=document.body.classList.toggle('help-collapsed');if(collapsed&&pageState){pageState.playing=false;syncPage();}$('toggle-help').setAttribute('aria-expanded',!collapsed);$('toggle-help').setAttribute('aria-pressed',!collapsed);};

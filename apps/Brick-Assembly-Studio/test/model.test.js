@@ -347,6 +347,16 @@ test('manual regions distinguish instructions sharing a page and reference real 
   assert.equal(validateManualRegions(manualRegions,model.parts),manualRegions);
   assert.deepEqual([...new Set(manualRegions.filter(r=>r.page===13).map(r=>r.step))],[15,16]);
   assert.ok(manualRegions.some(r=>r.page===15&&r.parts.includes('part-75')));
+  for(const group of createPieceGuide(model.parts).filter(g=>g.page>=4)){
+   const regions=manualRegions.filter(r=>r.page===group.page);
+   for(const {name,ids} of group.pieces){
+    assert.ok(regions.some(r=>!r.outline&&r.parts.length===ids.length&&ids.every(id=>r.parts.includes(id))),
+     `Page ${group.page}, ${group.label}: the printed ${name} links all ${ids.length} copies`);
+   }
+   if(group.page<13||group.page>15)for(const id of group.ids){
+    assert.ok(regions.some(r=>r.outline&&r.parts[0]===id),`Missing placement drawing for ${id} on page ${group.page}`);
+   }
+  }
   for(const region of [
    {...manualRegions[0],rect:[NaN,0,.1,.1]},
    {...manualRegions[0],rect:[.9,0,.2,.1]},

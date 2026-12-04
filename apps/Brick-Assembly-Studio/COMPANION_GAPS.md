@@ -12,6 +12,8 @@ The build checks and embeds the included Set 40122 booklet. Open **Read & Build*
 
 Pages 3–25 have authored placement sequences. Subassemblies such as the door are built before they join the house. Page 27 is the printed inventory. **Original PDF** opens the publisher’s copy in a separate tab. The printed instructions retain their own asset terms. [Credits](../../NOTICE.md)
 
+On pages 4–16 and 18–25, click a piece in the booklet’s parts list to select it in the right-hand tray. For example, the **2×** on page 4 selects the green base plate. Click either plate in the drawing below to see that particular copy in the model.
+
 ## Reuse this pattern for a new drawing
 
 When several pieces look alike, assign an ID to each *instance*. Use that ID for the region on the page, its placement in the sequence and its mesh. A reader can then follow the same piece through an occluded connection. Brick’s source map and page plans show how this works in a larger app. [Manual map](src/manual-map.js) · [Page plans](src/page-assembly.js) · [Create your own app](../../unfold-kit/starter/README.md)

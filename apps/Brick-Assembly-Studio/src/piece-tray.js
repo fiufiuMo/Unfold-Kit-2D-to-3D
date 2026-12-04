@@ -65,11 +65,7 @@ export function createPieceTray({parts,select,visit}){
    const part=parts.find(p=>p.id===selected);
    $('piece-details').textContent=pieceComparisons[part?.element]?'Compare':'Where used';
   },
-  open(element,plan,progress){
-   const action=plan.actions[Math.min(Math.floor(progress),plan.actions.length-1)];
-   const group=guide.find(g=>g.page===plan.page&&action?.ids.some(id=>g.ids.includes(id)))||guide.filter(g=>g.page===plan.page).at(-1);
-   open(element,group);
-  },
+  open,
   dispose(){preview?.dispose();thumbnailView?.dispose();thumbnailHost?.remove();}
  };
 }
