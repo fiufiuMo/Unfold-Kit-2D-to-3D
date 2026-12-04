@@ -1,6 +1,6 @@
 # Follow a brick from a printed step into the model
 
-Brick Assembly Studio recreates the LEGO *Trick or Treat* set 40122. Start with the [two-demo setup](../../README.md#1-try-the-two-demos). After building, open `apps/Brick-Assembly-Studio/dist/index.html`. For a local server, run `npm run dev:bricks` from the repository root. [Local viewer](http://127.0.0.1:5192/)
+Brick Assembly Studio recreates the LEGO *Trick or Treat* set 40122. Start with the [two-demo setup](../../README.md#try-the-demonstration-applications). After building, open `apps/Brick-Assembly-Studio/dist/index.html`. For a local server, run `npm run dev:bricks` from the repository root. [Local viewer](http://127.0.0.1:5192/)
 
 ## Try a connection with the included parts
 

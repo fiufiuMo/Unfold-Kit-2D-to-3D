@@ -112,7 +112,7 @@ The signed distances match the reviewer's cross products from task 4.1 (±4.31 �
 - **Original app.** `git status --short -- apps/Obsidian-IK-Explorer` reports no changes.
 
 ## Clean-checkout verification (task 4.3)
-This section covers [task 4.3](tasks.md). [Requirements 1.2–1.3](requirements.md#requirement-1-reuse-the-viewer) · [Demo entry points](../../../README.md#1-try-the-two-demos)
+This section covers [task 4.3](tasks.md). [Requirements 1.2–1.3](requirements.md#requirement-1-reuse-the-viewer) · [Demo entry points](../../../README.md#try-the-demonstration-applications)
 
 ### Standing rule
 Repeat the repair trial (tasks 4.1–4.2) and this clean-checkout check whenever setup (`package.json`, lockfile, build scripts, README install steps), guidance (`unfold-kit/AUTHORING.md`, steering, workflow) or the shared viewer (`unfold-kit/src/`) changes. Record the new commit SHA and HTML digests each time.
