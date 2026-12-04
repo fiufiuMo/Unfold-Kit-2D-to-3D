@@ -113,21 +113,6 @@ Include the source image path and spec directory if they are not already in the 
 
 The **unfold-review** skill for Codex and Claude Code is included in this checkout. If it does not appear, restart your agent session. In other agents, ask it to read and follow [the skill instructions](.claude/skills/unfold-review/SKILL.md). [Full review procedure](unfold-kit/AUTHORING.md#3-compare-fix-and-repeat)
 
-## How We Used Kiro
-
-Kiro helped us choose source material with a clear interaction and turn it into specs: compare two elbow poses in Figure 1 of Kris Hauser’s *Robotic Systems*, or follow a piece into place in the LEGO *Trick or Treat* set 40122 booklet. [Source credits](NOTICE.md)
-
-**Kiro coordinated the work and delegated implementation to Codex.** Kiro owned the specs and used `codex exec` to give Codex a scoped task, the relevant source image and acceptance checks. Codex implemented the scenes, and Kiro reviewed the diff and ran the checks independently. If a check fails, the steering directs Kiro to resume the same Codex session with reproduction steps and the expected and observed results. [Kiro–Codex handoff](.kiro/steering/orchestration.md)
-
-| App | Scene implementation | Browser checks |
-| --- | --- | --- |
-| **Obsidian IK Explorer** | A procedural Three.js arm connected to an inverse kinematics solver. [Arm model](apps/Obsidian-IK-Explorer/src/model.js) · [Solver](apps/Obsidian-IK-Explorer/src/kinematics.js) | Both solutions reach the same target with different bends; the Chrome pop-out preserves the pose. [Playwright suite](apps/Obsidian-IK-Explorer/test/browser.mjs) |
-| **Brick Assembly Studio** | Existing LDraw meshes positioned and oriented as piece instances, then linked to booklet steps. [Assembly model](apps/Brick-Assembly-Studio/src/model.js) · [Booklet map](apps/Brick-Assembly-Studio/src/manual-map.js) | **Explore → Show placement** works in a clean build. With the optional booklet, each page ends with the expected part count. [Clean checkout test](apps/Brick-Assembly-Studio/test/checkout.mjs) · [Booklet suite](apps/Brick-Assembly-Studio/test/browser.mjs) |
-
-Project [steering](.kiro/steering/unfold-kit.md) carries the authoring procedure into new Kiro sessions. The [save hook](.kiro/hooks/model-tests-on-save.json) runs the affected workspace’s model tests when Kiro saves matching app files. Playwright suites check the built pages, and [Playwright MCP](.kiro/settings/mcp.json) is configured for browser inspection. [Workflow and hook trial results](.kiro/specs/unfold-kit/tasks.md#notes)
-
-**What source review caught:** in a disposable IK Explorer copy, we deliberately swapped the A/B labels. Both poses still reached the target, so the reach-only check passed. A fresh reviewer compared the elbow bends with Figure 1 and caught the swap. We added a bend check, restored the mapping and verified the rebuilt HTML. [Repair trial and results](.kiro/specs/unfold-kit/repair-trial.md)
-
 ## Project Specs
 
 - [Unfold Kit](.kiro/specs/unfold-kit/requirements.md) — build a 3D experience from an image and check it against the source.
