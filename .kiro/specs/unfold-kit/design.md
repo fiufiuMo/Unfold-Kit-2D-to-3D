@@ -4,9 +4,9 @@
 
 Unfold Kit turns a 2D image into a 3D experience people can explore. It is built around these two core ideas:
 
-1. **Reuse the 3D interaction layer.** The kit handles rendering, camera controls, part picking, and offline HTML packaging out of the box—saving the agent from regenerating boilerplate on every app and preserving its token budget for image-specific geometry, labels, and behavior. [suspicious link removed]
+1. **Reuse the 3D interaction layer.** The kit handles rendering, camera controls, part picking, and offline HTML packaging out of the box—saving the agent from regenerating boilerplate on every app and preserving its token budget for image-specific geometry, labels, and behavior. [Kit interface](../../../unfold-kit/README.md)
 
-2. **Verify against the source and iterate.** Start with the user's goal, derive concrete checks from the 2D image, build the scene, and have an independent reviewer test the HTML output against the source. If anything is off, repair the responsible file, rebuild, and re-verify the same interaction. [suspicious link removed] · Implementation tasks
+2. **Verify against the source and iterate.** Start with the user's goal, derive concrete checks from the 2D image, build the scene, and have an independent reviewer test the HTML output against the source. If anything is off, repair the responsible file, rebuild, and re-verify the same interaction. [Authoring guide](../../../unfold-kit/AUTHORING.md) · [Implementation tasks](tasks.md)
 
 ## Architecture
 

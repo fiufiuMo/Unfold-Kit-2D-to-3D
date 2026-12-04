@@ -1,6 +1,6 @@
 # Held-out figure trial record
 
-This record covers [task 5.1](tasks.md): build and verify an experience from a figure outside the examples, and record the time to the first verified build, each correction and who caught it. It makes no speed or token claims. Those need the comparison runs in task 5.2. [Requirement 4.2](requirements.md#requirement-4-demonstrate-that-it-helps) · [Project spec](../dovetail-joint/requirements.md)
+This record covers [task 5.1](tasks.md): build and verify an experience from a figure outside the examples, and record the time to the first verified build, each correction and who caught it. It makes no speed or token claims. Those need the comparison runs in task 5.2. [Requirement 4.2](requirements.md#requirement-4-demonstrate-that-it-helps)
 
 ## Inputs and setup
 

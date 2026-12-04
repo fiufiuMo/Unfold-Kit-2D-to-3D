@@ -1,6 +1,17 @@
 # Unfold Kit
 
-Turn a 2D image into an interactive 3D experience. A leaf cross-section could let someone peel back tissue layers. An assembly drawing could let someone rotate a joint until they see how two pieces fit. Unfold Kit supplies the viewer, controls and offline HTML build so you or your coding agent can focus on modeling those relationships and checking them against the source. [Authoring workflow](unfold-kit/AUTHORING.md)
+**Build, verify, and ship interactive 3D from 2D images.**
+
+We built Unfold, a developer toolkit for AI agents and developers to construct interactive 3D from 2D images.
+
+It provides reusable viewer code to save tokens on setup and a review workflow that cuts down on manual checking by comparing each build with the source, flagging unclear depth or connections, and rechecking fixes.
+
+## Demonstration Applications Built with Unfold Kit
+
+- **Obsidian IK Explorer** grew out of the interactive graphs in my professor’s textbook. Changing a value and seeing what happened helped me understand the concept. Here, students can move a target, compare two ways a robot arm bends to reach it, and rotate the view to see how the joints move. [IK Explorer design](.kiro/specs/obsidian-ik-explorer/design.md#overview)
+- **Brick Assembly Studio** grew out of trying to tell similar pieces apart and figure out how they fit from a drawing. In the LEGO *Trick or Treat* demo, builders can replay a placement and turn the model to see how a purple plate attaches to the front-facing stud on a pillar. [Brick Assembly Studio design](.kiro/specs/brick-assembly-studio/design.md#overview)
+
+Both demos reuse the kit’s rendering, camera controls, part selection and offline HTML packaging. To build your own, start with one thing someone should be able to do. Have a fresh reviewer try it in the built page and compare what happens with the source image. If something is off, fix it, rebuild and check the same interaction again. [Authoring workflow](unfold-kit/AUTHORING.md)
 
 ## 1. Try the two demos
 
